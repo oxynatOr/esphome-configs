@@ -1,0 +1,19 @@
+# Purpose:       Shelly Plug S Gen3 as plug-s/rev3.yaml plus the failsafe add-on (what the relay does when Home Assistant is gone). Adoptable in the ESPHome dashboard.
+# Requires:      all packages below, i18n/en.yaml
+# Chip:          esp32-c3
+# Substitutions: none (override plug_* and failsafe_* values in your adopted config)
+esphome:
+  name: plug-s-rev3-full
+  friendly_name: Shelly Plug S Gen3 (failsafe)
+  min_version: "2026.9.0"
+  project:
+    name: "ioxys.plug-s-rev3-full"
+    version: "0.1.0"
+
+dashboard_import:
+  package_import_url: github://oxynatOr/esphome-configs/projects/plug-s/rev3-full.yaml@v0.1.0
+  import_full_config: false
+
+packages:
+  base: !include rev3.yaml
+  failsafe: !include ../../hardware/plugs/addons/failsafe.yaml

@@ -22,11 +22,13 @@ Moved here from the example configs of [free-shelly-ota](https://github.com/oxyn
 | File | Purpose |
 | --- | --- |
 | `projects/multicolor-bulb/rev3.yaml` | Adoptable device: light, Home Assistant time, Wi-Fi diagnostics |
+| `projects/multicolor-bulb/rev3-full.yaml` | Adoptable device: the above plus scenes, daylight and night (time), sunrise alarm, over-temperature protection and dim range |
 | `hardware/lights/multicolor-bulb/rev3.yaml` | Hardware: board, KP18068 driver, outputs, RGB + colour temperature light |
 | `hardware/lights/multicolor-bulb/ota-stock-layout.yaml` | Optional: Shelly's partition table, for the install over OTA from the stock firmware |
 | `hardware/lights/multicolor-bulb/overtemp.yaml`, `dim-range.yaml` | Optional: over-temperature protection, dim range (only with gamma 2.8) |
 | `hardware/lights/effects/*.yaml` | Optional effects: daylight (time, sun), night (time, sun), scenes, sunrise alarm |
-| `examples/multicolor-bulb-full.yaml` | The project with every optional package |
+| `examples/multicolor-bulb-full.yaml` | The project with every optional package, including the sun based effects |
+| `examples/multicolor-bulb-effects-test.yaml` | Every effect with short periods, to try them within minutes |
 
 The driver and the light platform are **not** part of ESPHome. They live in [oxynatOr/esphome-kp18058](https://github.com/oxynatOr/esphome-kp18058)
 (components `kp18058` and `rgbw_ct_table`); the hardware file pins the commit of its main branch of 2026-10-16. The bulb first ran an earlier local build
@@ -34,12 +36,32 @@ of the component, so the pinned code itself has not been run on it. Its README c
 
 ## ESPHome config
 
+Two projects can be adopted in the dashboard. `rev3.yaml` is the bare light; `rev3-full.yaml` adds every effect that needs no setup. Adopting one or the other
+is a different device (the project name differs), so pick before you adopt.
+
+From a clone, with single packages:
+
 ```yaml
 packages:
   bulb: !include esphome-configs/projects/multicolor-bulb/rev3.yaml
   # optional, one line per package (see the table below)
   daylight: !include esphome-configs/hardware/lights/effects/daylight.yaml
 ```
+
+The sun based effects are not in `rev3-full.yaml` because they need your coordinates. Add them to the adopted stub:
+
+```yaml
+substitutions:
+  daylight_lat: "<your latitude>"
+  daylight_lon: "<your longitude>"
+
+packages:
+  ioxys.multicolor-bulb-rev3-full: github://oxynatOr/esphome-configs/projects/multicolor-bulb/rev3-full.yaml@v0.2.0
+  daylight_sun: github://oxynatOr/esphome-configs/hardware/lights/effects/daylight-sun.yaml@v0.2.0
+  night_sun: github://oxynatOr/esphome-configs/hardware/lights/effects/night-sun.yaml@v0.2.0
+```
+
+`examples/multicolor-bulb-effects-test.yaml` sets every effect to a short period so that you can see each of them within minutes.
 
 ## What is known
 

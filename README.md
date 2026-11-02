@@ -114,6 +114,9 @@ Ready-made devices are in `projects/`; `examples/` shows how single blocks are c
 | Gosund SP1 | ESP8285 | [docs/plugs.md](docs/plugs.md#gosund-sp1) |
 | Meross-style plug (CSE7766) | ESP8266 | [docs/plugs.md](docs/plugs.md#meross-style-plug-cse7766) |
 
+Some devices have a second adoptable project `rev<N>-full` with the optional packages included (Plug S, Plug M: failsafe; Multicolor Bulb: effects).
+It has its own project name, so it is a different device in the dashboard.
+
 Small devices share a page per class (`docs/plugs.md`); a device with add-ons or its own install route has its own page.
 
 | Function | Page |

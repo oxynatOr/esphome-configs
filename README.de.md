@@ -114,6 +114,9 @@ Fertige Geräte liegen in `projects/`, `examples/` zeigt, wie einzelne Bausteine
 | Gosund SP1 | ESP8285 | [docs/plugs.md](docs/plugs.md#gosund-sp1) |
 | Meross-artiger Stecker (CSE7766) | ESP8266 | [docs/plugs.md](docs/plugs.md#meross-style-plug-cse7766) |
 
+Einige Geräte haben ein zweites adoptierbares Projekt `rev<N>-full` mit den optionalen Paketen (Plug S, Plug M: Failsafe; Multicolor Bulb: Effekte).
+Es hat einen eigenen Projektnamen und ist deshalb im Dashboard ein anderes Gerät.
+
 Kleine Geräte teilen sich eine Seite pro Klasse (`docs/plugs.md`); ein Gerät mit Add-ons oder eigenem Installationsweg hat eine eigene Seite.
 
 | Funktion | Seite (englisch) |

@@ -17,6 +17,9 @@ New entries go under `## [Unreleased]`; `scripts/release.py` moves them under th
 - Documents `docs/power-strip-rev4.md`, `docs/multicolor-bulb-rev3.md` and `docs/duo-bulb-rev3.md` (pins, status, what is untested).
 - `docs/plug-s-rev3.md` (ported Plug S documentation), `hardware/sensors/bmp280.yaml`, IIR filter and oversampling options for the BME280.
 
+- Adoptable `-full` projects: `projects/multicolor-bulb/rev3-full.yaml` (scenes, daylight and night by time, sunrise alarm, over-temperature protection, dim range), `projects/plug-m/rev3-full.yaml` and `projects/plug-s/rev3-full.yaml` (the failsafe add-on). They include the plain `rev3.yaml` and have their own `project.name`, so they are separate devices in the dashboard; the sun based effects stay optional because they need coordinates.
+- `examples/multicolor-bulb-effects-test.yaml`: every Multicolor Bulb effect with short periods, to try them within minutes.
+
 ### Changed
 - Documentation: new function pages `docs/power-monitoring.md` (meters and the BL0942 runtime calibration), `docs/controllers.md` (PID fan, autotune), `docs/batteries.md`
   (Pytes E-Box) and `docs/sensors.md` (BME280, BMP280, BME680, BSEC2, DS18B20, NTC). Not breaking: text only.

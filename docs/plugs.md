@@ -30,6 +30,7 @@ and no usable button, so there are no gestures and no child lock: a latched faul
 | File | Purpose |
 | --- | --- |
 | `projects/plug-m/rev3.yaml` | Adoptable device: protection, status LED, energy counters, calibration, diagnostics and the night, auto-off and diagnostics add-ons |
+| `projects/plug-m/rev3-full.yaml` | Adoptable device: the above plus the failsafe add-on (a different project name, so a different device in the dashboard) |
 | `hardware/plugs/plug-m/rev3.yaml` | Hardware: board, relay, RGB LED, BL0942, NTC |
 | `hardware/plugs/plug-m/led-status.yaml` | Effects Live Current, Live Power, Live Temperature and the fault, warning and status colours on the RGB LED |
 | `hardware/plugs/plug-m/zero-cross.yaml` | Optional: zero-cross switching of the relay (third-party component [esphome-shelly_zx_switch](https://github.com/oxynatOr/esphome-shelly_zx_switch)) |

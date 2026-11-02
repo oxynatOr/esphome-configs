@@ -39,6 +39,7 @@ off in Home Assistant.
 | File | Purpose |
 | --- | --- |
 | `projects/plug-s/rev3.yaml` | Adoptable device: ties everything below together |
+| `projects/plug-s/rev3-full.yaml` | Adoptable device: the above plus the failsafe add-on (a different project name, so a different device in the dashboard) |
 | `hardware/plugs/plug-s/rev3.yaml` | Hardware: board, relay, child-lock switch, LED ring, pins |
 | `hardware/plugs/plug-s/button.yaml` | Button gestures |
 | `hardware/plugs/plug-s/led-status.yaml` | LED effects and status signals |
