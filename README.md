@@ -116,6 +116,12 @@ Ready-made devices are in `projects/`; `examples/` shows how single blocks are c
 
 Small devices share a page per class (`docs/plugs.md`); a device with add-ons or its own install route has its own page.
 
+| Function | Page |
+| --- | --- |
+| Energy meters and the runtime calibration of the BL0942 | [docs/power-monitoring.md](docs/power-monitoring.md) |
+| PID fan and heater controller, autotune | [docs/controllers.md](docs/controllers.md) |
+| Pytes E-Box batteries | [docs/batteries.md](docs/batteries.md) |
+
 Installing ESPHome on a Shelly that still runs the stock firmware is done with [free-shelly-ota](https://github.com/oxynatOr/free-shelly-ota);
 its device pages hold the commands and log lines. The device pages here only say what to add to the ESPHome config.
 
