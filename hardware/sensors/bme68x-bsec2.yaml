@@ -127,28 +127,28 @@ text_sensor:
     icon: "mdi:checkbox-marked-circle-outline"
     lambda: |-
       if ( int(id(${bme68x_bsec2_id}_iaq).state) <= 50) {
-        return {"Excellent"};
+        return {"${txt_bme68x_iaq_excellent}"};
       }
       else if (int(id(${bme68x_bsec2_id}_iaq).state) >= 51 && int(id(${bme68x_bsec2_id}_iaq).state) <= 100) {
-        return {"Good"};
+        return {"${txt_bme68x_iaq_good}"};
       }
       else if (int(id(${bme68x_bsec2_id}_iaq).state) >= 101 && int(id(${bme68x_bsec2_id}_iaq).state) <= 150) {
-        return {"Lightly polluted"};
+        return {"${txt_bme68x_iaq_lightly_polluted}"};
       }
       else if (int(id(${bme68x_bsec2_id}_iaq).state) >= 151 && int(id(${bme68x_bsec2_id}_iaq).state) <= 200) {
-        return {"Moderately polluted"};
+        return {"${txt_bme68x_iaq_moderately_polluted}"};
       }
       else if (int(id(${bme68x_bsec2_id}_iaq).state) >= 201 && int(id(${bme68x_bsec2_id}_iaq).state) <= 250) {
-        return {"Heavily polluted"};
+        return {"${txt_bme68x_iaq_heavily_polluted}"};
       }
       else if (int(id(${bme68x_bsec2_id}_iaq).state) >= 251 && int(id(${bme68x_bsec2_id}_iaq).state) <= 350) {
-        return {"Severely polluted"};
+        return {"${txt_bme68x_iaq_severely_polluted}"};
       }
       else if (int(id(${bme68x_bsec2_id}_iaq).state) >= 351) {
-        return {"Extremely polluted"};
+        return {"${txt_bme68x_iaq_extremely_polluted}"};
       }
       else {
-        return {"error"};
+        return {"${txt_bme68x_class_error}"};
       }
 
   - platform: template
@@ -156,20 +156,20 @@ text_sensor:
     icon: "mdi:checkbox-marked-circle-outline"
     lambda: |-
       if ( int(id(${bme68x_bsec2_id}_co2_equivalent).state) <= 400) {
-        return {"Excellent"};
+        return {"${txt_bme68x_co2_excellent}"};
       }
       else if (int(id(${bme68x_bsec2_id}_co2_equivalent).state) >= 401 && int(id(${bme68x_bsec2_id}_co2_equivalent).state) <= 1000) {
-        return {"Normal"};
+        return {"${txt_bme68x_co2_normal}"};
       }
       else if (int(id(${bme68x_bsec2_id}_co2_equivalent).state) >= 1001 && int(id(${bme68x_bsec2_id}_co2_equivalent).state) <= 2000) {
-        return {"Unhealthy"};
+        return {"${txt_bme68x_co2_unhealthy}"};
       }
       else if (int(id(${bme68x_bsec2_id}_co2_equivalent).state) >= 2001 && int(id(${bme68x_bsec2_id}_co2_equivalent).state) <= 5000) {
-        return {"Health Risk"};
+        return {"${txt_bme68x_co2_health_risk}"};
       }
       else if (int(id(${bme68x_bsec2_id}_co2_equivalent).state) >= 5001) {
-        return {"DANGER!"};
+        return {"${txt_bme68x_co2_danger}"};
       }
       else {
-        return {"error"};
+        return {"${txt_bme68x_class_error}"};
       }

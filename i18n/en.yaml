@@ -3,7 +3,6 @@
 # Chip:          any
 # Substitutions: all txt_* keys of the repository
 substitutions:
-  txt_restart: Restart
   txt_uptime: Uptime
   txt_bme680_absolute_humidity: Absolute Humidity
   txt_bme680_dew_point: Dew Point
@@ -22,6 +21,19 @@ substitutions:
   txt_bme68x_iaq_accuracy: IAQ Accuracy
   txt_bme68x_iaq_classification: IAQ Classification
   txt_bme68x_iaq_static: IAQ Static
+  txt_bme68x_class_error: error
+  txt_bme68x_iaq_excellent: Excellent
+  txt_bme68x_iaq_good: Good
+  txt_bme68x_iaq_lightly_polluted: Lightly polluted
+  txt_bme68x_iaq_moderately_polluted: Moderately polluted
+  txt_bme68x_iaq_heavily_polluted: Heavily polluted
+  txt_bme68x_iaq_severely_polluted: Severely polluted
+  txt_bme68x_iaq_extremely_polluted: Extremely polluted
+  txt_bme68x_co2_excellent: Excellent
+  txt_bme68x_co2_normal: Normal
+  txt_bme68x_co2_unhealthy: Unhealthy
+  txt_bme68x_co2_health_risk: Health Risk
+  txt_bme68x_co2_danger: DANGER!
   txt_bme68x_pressure: Pressure
   txt_bme68x_temperature: Temperature
   txt_bme68x_voc_equivalent: VOC Equivalent
@@ -74,6 +86,20 @@ substitutions:
   txt_plug_standby_killer: Standby Killer
   txt_plug_standby_threshold: Standby Threshold
   txt_plug_temperature_sensor_fault: Temperature Sensor Fault
+  txt_plug_notify_title: Message from
+  txt_plug_notify_off_temperature: 'Switched off: temperature exceeded'
+  txt_plug_notify_off_current: 'Switched off: current exceeded'
+  txt_plug_notify_off_power: 'Switched off: power exceeded'
+  txt_plug_notify_off_sensor_fault: 'Switched off: temperature sensor fault'
+  txt_plug_notify_sensor_fault: Temperature sensor fault - the over-temperature protection is not working. The relay keeps its state.
+  txt_plug_notify_off_timer: 'Switched off: auto-off timer expired'
+  txt_plug_notify_off_standby: 'Switched off: standby detected (standby killer)'
+  txt_plug_fault_none: none
+  txt_plug_fault_temperature: over-temperature
+  txt_plug_fault_current: over-current
+  txt_plug_fault_power: power
+  txt_plug_fault_sensor: temperature sensor
+  txt_plug_fault_clock_unknown: clock unknown
   txt_reset_calibration: Reset Calibration
   txt_bme280_absolute_humidity: Absolute Humidity
   txt_bme280_dew_point: Dew Point
@@ -100,6 +126,11 @@ substitutions:
   txt_pytes_bat_protect_ena: BAT Protect ENA
   txt_pytes_battery_events: Battery Events
   txt_pytes_battery_state: Battery State
+  txt_pytes_state_discharge: Discharge
+  txt_pytes_state_normal: normal
+  txt_pytes_state_maintenance: maintenance
+  txt_pytes_state_low_battery: Low Battery
+  txt_pytes_state_end_of_life: End of Life
   txt_pytes_cells: Cells
   txt_pytes_cmos_status: CMOS Status
   txt_pytes_coulomb: Coulomb
@@ -131,6 +162,15 @@ substitutions:
   txt_pid_fan_autotune_climate: Autotune PID
   txt_pid_fan_autotune_start: Start autotune
   txt_pid_fan_autotune_status: Autotune status
+  txt_pid_fan_autotune_idle: Idle
+  txt_pid_fan_autotune_running: Running - see the log
+  txt_pid_fan_status_unknown: Unknown
+  txt_pid_fan_status_off: 'Off'
+  txt_pid_fan_status_cooling: Cooling
+  txt_pid_fan_status_heating: Heating
+  txt_pid_fan_status_idle: Idle
+  txt_pid_fan_status_drying: Drying
+  txt_pid_fan_status_fan: Fan
   txt_pid_fan_calculated_error: Calculated Error
   txt_pid_fan_deadband_kd_multiplier: Deadband Kd Multiplier
   txt_pid_fan_deadband_kp_multiplier: Deadband Kp Multiplier

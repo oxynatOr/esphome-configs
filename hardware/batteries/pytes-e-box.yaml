@@ -30,7 +30,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 0 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -46,7 +46,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 1 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -62,7 +62,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 2 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -78,7 +78,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 3 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -94,7 +94,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 4 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -110,7 +110,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 5 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -126,7 +126,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 6 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -142,7 +142,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 7 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -158,7 +158,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 8 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -174,7 +174,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 9 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -190,7 +190,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 10 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -206,7 +206,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 11 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -222,7 +222,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 12 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -238,7 +238,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 13 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -254,7 +254,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 14 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -270,7 +270,7 @@ text_sensor:
           device_id: battery_${pytes_battery_num}
           filters:
             - map:
-                - Dischg -> Discharge
+                - Dischg -> ${txt_pytes_state_discharge}
         voltage_state:
           name: "${pytes_cell_prefix} 15 ${txt_pytes_voltage_state}"
           device_id: battery_${pytes_battery_num}
@@ -285,7 +285,7 @@ text_sensor:
       device_id: battery_${pytes_battery_num}
       filters:
         - map:
-            - Dischg -> Discharge
+            - Dischg -> ${txt_pytes_state_discharge}
     voltage_state:
       name: ${txt_pytes_voltage_state}
       device_id: battery_${pytes_battery_num}
@@ -312,10 +312,10 @@ text_sensor:
       device_id: battery_${pytes_battery_num}
       filters:
         - map:
-            - 0x00 -> normal
-            - 0x01 -> maintenance
-            - 0x02 -> Low Battery
-            - 0x04 -> End of Life
+            - 0x00 -> ${txt_pytes_state_normal}
+            - 0x01 -> ${txt_pytes_state_maintenance}
+            - 0x02 -> ${txt_pytes_state_low_battery}
+            - 0x04 -> ${txt_pytes_state_end_of_life}
     cmos_status:
       name: ${txt_pytes_cmos_status}
       device_id: battery_${pytes_battery_num}

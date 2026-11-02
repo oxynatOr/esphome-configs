@@ -127,7 +127,7 @@ interval:
             - homeassistant.service:
                 service: persistent_notification.create
                 data:
-                  title: "Message from ${plug_device_name}"
+                  title: "${txt_plug_notify_title} ${plug_device_name}"
                   message: !lambda |-
-                    return std::string(id(ao_event) == 1 ? "Switched off: auto-off timer expired"
-                                                         : "Switched off: standby detected (standby killer)");
+                    return std::string(id(ao_event) == 1 ? "${txt_plug_notify_off_timer}"
+                                                         : "${txt_plug_notify_off_standby}");

@@ -81,6 +81,8 @@ Use `python scripts/gen-catalog.py` output (`docs/CATALOG.md`) to see what alrea
 - `en.yaml` has every key, other languages only override. Keys unknown to `en.yaml` are errors.
 - Included as packages (`i18n_base` first, language after); never via `!include` of a single block.
 - Effect names that code compares as strings (`"Live Current"`) stay literal.
+- Texts inside lambdas and notifications are keys too: `return {"${txt_pid_fan_status_idle}"};`. A number goes behind the key, not into it
+  (`"${txt_plug_notify_off_current} ${plug_max_current} A"`), so every language keeps the value.
 
 ## Documents
 Same style as the neighbouring project free-shelly-ota. `scripts/check.py` enforces the mechanical part for `*.md` in the root and in `docs/`.

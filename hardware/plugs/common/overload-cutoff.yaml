@@ -23,8 +23,8 @@ sensor:
           - homeassistant.action:
               action: persistent_notification.create
               data:
-                title: "Message from ${cutoff_device_name}"
-                message: "Switched off: current exceeded ${cutoff_max_current} A"
+                title: "${txt_plug_notify_title} ${cutoff_device_name}"
+                message: "${txt_plug_notify_off_current} ${cutoff_max_current} A"
 
   - platform: copy
     source_id: bpower
@@ -37,5 +37,5 @@ sensor:
           - homeassistant.action:
               action: persistent_notification.create
               data:
-                title: "Message from ${cutoff_device_name}"
-                message: "Switched off: power exceeded ${cutoff_max_power} W"
+                title: "${txt_plug_notify_title} ${cutoff_device_name}"
+                message: "${txt_plug_notify_off_power} ${cutoff_max_power} W"

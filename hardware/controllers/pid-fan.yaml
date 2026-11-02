@@ -89,14 +89,14 @@ climate:
           ESP_LOGI("FAN-${pid_fan_id}",
                    "Current %.1f - Target %.1f", cur, tgt);
 
-          const char* status = "Unknown";
+          const char* status = "${txt_pid_fan_status_unknown}";
           switch (x.action) {
-            case CLIMATE_ACTION_OFF:     status = "Off";     break;
-            case CLIMATE_ACTION_COOLING: status = "Cooling"; break;
-            case CLIMATE_ACTION_HEATING: status = "Heating"; break;
-            case CLIMATE_ACTION_IDLE:    status = "Idle";    break;
-            case CLIMATE_ACTION_DRYING:  status = "Drying";  break;
-            case CLIMATE_ACTION_FAN:     status = "Fan";     break;
+            case CLIMATE_ACTION_OFF:     status = "${txt_pid_fan_status_off}";     break;
+            case CLIMATE_ACTION_COOLING: status = "${txt_pid_fan_status_cooling}"; break;
+            case CLIMATE_ACTION_HEATING: status = "${txt_pid_fan_status_heating}"; break;
+            case CLIMATE_ACTION_IDLE:    status = "${txt_pid_fan_status_idle}";    break;
+            case CLIMATE_ACTION_DRYING:  status = "${txt_pid_fan_status_drying}";  break;
+            case CLIMATE_ACTION_FAN:     status = "${txt_pid_fan_status_fan}";     break;
             default: break;
           }
           id(fan${pid_fan_id}_pid_status).publish_state(status);

@@ -29,8 +29,9 @@ BATTERY_NUM = [
 
 # value maps applied to text sensors (battery level)
 MAPS = {
-    "base_state": ["Dischg -> Discharge"],
-    "bat_status": ["0x00 -> normal", "0x01 -> maintenance", "0x02 -> Low Battery", "0x04 -> End of Life"],
+    "base_state": ["Dischg -> ${txt_pytes_state_discharge}"],
+    "bat_status": ["0x00 -> ${txt_pytes_state_normal}", "0x01 -> ${txt_pytes_state_maintenance}",
+                   "0x02 -> ${txt_pytes_state_low_battery}", "0x04 -> ${txt_pytes_state_end_of_life}"],
 }
 CELL_MAPS = {"base_state": MAPS["base_state"]}
 

@@ -65,15 +65,15 @@ text_sensor:
     entity_category: diagnostic
     update_interval: 10s
     lambda: |-
-      if (id(dg_count) == 0) return std::string("none");
-      const char *r = "power";
+      if (id(dg_count) == 0) return std::string("${txt_plug_fault_none}");
+      const char *r = "${txt_plug_fault_power}";
       switch (id(dg_reason)) {
-        case 1: r = "over-temperature"; break;
-        case 2: r = "over-current"; break;
-        case 4: r = "temperature sensor"; break;
+        case 1: r = "${txt_plug_fault_temperature}"; break;
+        case 2: r = "${txt_plug_fault_current}"; break;
+        case 4: r = "${txt_plug_fault_sensor}"; break;
         default: break;
       }
-      char buf[32] = "clock unknown";
+      char buf[32] = "${txt_plug_fault_clock_unknown}";
       if (id(dg_time) != 0) {
         time_t t = id(dg_time);
         struct tm tm_f;

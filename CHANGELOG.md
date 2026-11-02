@@ -26,6 +26,9 @@ New entries go under `## [Unreleased]`; `scripts/release.py` moves them under th
 - Documentation: the README (English and German) shows the adoption stub with its release tag, the clone form, the long remote form with `vars:` and the language
   packages with relative includes. The device pages of the Power Strip, Multicolor Bulb and Duo Bulb have an `ESPHome config` block and link to the free-shelly-ota device
   pages for the OTA commands instead of copying them. All pages follow one Markdown style (CONVENTIONS.md, Documents), checked by `scripts/check.py`. Not breaking: text only.
+- Texts that were literal in lambdas and notifications are `txt_*` keys now, with German overrides: IAQ and CO2 classes (BSEC2), PID status and autotune status,
+  plug notifications (over-current, over-power, over-temperature, sensor fault, auto-off, standby), "Last Fault" and the Pytes state maps. The English texts are unchanged;
+  a notification that carried a limit now reads `<text> <limit> <unit>`. `txt_restart` was never used and is removed. Not breaking: English output is identical.
 - **Breaking:** hardware revision files are named `rev<N>.yaml` instead of `v<N>.yaml` (`projects/plug-m/rev3.yaml`, `hardware/plugs/plug-m/rev3.yaml`, ...), so they cannot be
   mistaken for releases. `esphome.name` and `esphome.project.name` change accordingly (`ioxys.plug-m-rev3`); a device adopted before has to be adopted again.
 - Versioning: one number for the repository. New `VERSION` and `.esphome-version`; `scripts/release.py` (replaces `bump-tag.py`) is the only thing that writes version

@@ -166,13 +166,13 @@ script:
             - homeassistant.service:
                 service: persistent_notification.create
                 data:
-                  title: "Message from ${plug_device_name}"
+                  title: "${txt_plug_notify_title} ${plug_device_name}"
                   message: !lambda |-
                     switch (reason) {
-                      case 1: return std::string("Switched off: temperature exceeded ${plug_max_temp} °C");
-                      case 2: return std::string("Switched off: current exceeded ${plug_max_current} A");
-                      case 4: return std::string("Switched off: temperature sensor fault");
-                      default: return std::string("Switched off: power exceeded ${plug_max_power} W");
+                      case 1: return std::string("${txt_plug_notify_off_temperature} ${plug_max_temp} °C");
+                      case 2: return std::string("${txt_plug_notify_off_current} ${plug_max_current} A");
+                      case 4: return std::string("${txt_plug_notify_off_sensor_fault}");
+                      default: return std::string("${txt_plug_notify_off_power} ${plug_max_power} W");
                     }
       - switch.turn_off: relay
 
@@ -212,8 +212,8 @@ script:
                   - homeassistant.service:
                       service: persistent_notification.create
                       data:
-                        title: "Message from ${plug_device_name}"
-                        message: "Temperature sensor fault - the over-temperature protection is not working. The relay keeps its state."
+                        title: "${txt_plug_notify_title} ${plug_device_name}"
+                        message: "${txt_plug_notify_sensor_fault}"
       - if:
           condition:
             lambda: "return id(ntc_event) == 2 && id(fault_active) && id(fault_reason) == 4;"

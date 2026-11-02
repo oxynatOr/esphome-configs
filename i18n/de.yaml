@@ -3,7 +3,6 @@
 # Chip:          any
 # Substitutions: subset of the txt_* keys in en.yaml
 substitutions:
-  txt_restart: Neustart
   txt_uptime: Betriebszeit
   txt_uptime_sensor: Betriebszeit (Sensor)
   txt_wifi_ip_address: IP-Adresse
@@ -13,3 +12,44 @@ substitutions:
   txt_esp_free_memory: ESP freier Speicher
   txt_esp_temperature: ESP-Temperatur
   txt_core_temperature: Kerntemperatur
+  txt_bme68x_class_error: Fehler
+  txt_bme68x_iaq_excellent: Ausgezeichnet
+  txt_bme68x_iaq_good: Gut
+  txt_bme68x_iaq_lightly_polluted: Leicht belastet
+  txt_bme68x_iaq_moderately_polluted: Mäßig belastet
+  txt_bme68x_iaq_heavily_polluted: Stark belastet
+  txt_bme68x_iaq_severely_polluted: Sehr stark belastet
+  txt_bme68x_iaq_extremely_polluted: Extrem belastet
+  txt_bme68x_co2_excellent: Ausgezeichnet
+  txt_bme68x_co2_normal: Normal
+  txt_bme68x_co2_unhealthy: Ungesund
+  txt_bme68x_co2_health_risk: Gesundheitsrisiko
+  txt_bme68x_co2_danger: GEFAHR!
+  txt_plug_notify_title: Nachricht von
+  txt_plug_notify_off_temperature: 'Abgeschaltet: Temperatur überschritten'
+  txt_plug_notify_off_current: 'Abgeschaltet: Strom überschritten'
+  txt_plug_notify_off_power: 'Abgeschaltet: Leistung überschritten'
+  txt_plug_notify_off_sensor_fault: 'Abgeschaltet: Temperatursensor defekt'
+  txt_plug_notify_sensor_fault: Temperatursensor defekt - der Übertemperaturschutz arbeitet nicht. Das Relais behält seinen Zustand.
+  txt_plug_notify_off_timer: 'Abgeschaltet: Abschalt-Timer abgelaufen'
+  txt_plug_notify_off_standby: 'Abgeschaltet: Standby erkannt (Standby-Killer)'
+  txt_plug_fault_none: keiner
+  txt_plug_fault_temperature: Übertemperatur
+  txt_plug_fault_current: Überstrom
+  txt_plug_fault_power: Leistung
+  txt_plug_fault_sensor: Temperatursensor
+  txt_plug_fault_clock_unknown: Uhrzeit unbekannt
+  txt_pid_fan_autotune_idle: Bereit
+  txt_pid_fan_autotune_running: Läuft - siehe Log
+  txt_pid_fan_status_unknown: Unbekannt
+  txt_pid_fan_status_off: Aus
+  txt_pid_fan_status_cooling: Kühlen
+  txt_pid_fan_status_heating: Heizen
+  txt_pid_fan_status_idle: Leerlauf
+  txt_pid_fan_status_drying: Trocknen
+  txt_pid_fan_status_fan: Lüfter
+  txt_pytes_state_discharge: Entladen
+  txt_pytes_state_normal: normal
+  txt_pytes_state_maintenance: Wartung
+  txt_pytes_state_low_battery: Batterie schwach
+  txt_pytes_state_end_of_life: Lebensende
