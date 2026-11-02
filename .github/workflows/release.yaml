@@ -1,0 +1,39 @@
+name: release
+
+# Runs when a release tag is pushed (scripts/release.py creates the tag locally, you push it).
+# It refuses a tag that does not match VERSION, the projects and the changelog, validates everything with the
+# ESPHome version of .esphome-version and then publishes the GitHub release with the changelog text.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: esphome
+        run: echo "version=$(cat .esphome-version)" >> "$GITHUB_OUTPUT"
+      - run: pip install "esphome==${{ steps.esphome.outputs.version }}" pyyaml
+      - run: cp secrets.example.yaml secrets.yaml
+      - name: Tag, VERSION, projects and changelog must agree; validate with ESPHome
+        run: python scripts/check.py --esphome --tag "$GITHUB_REF_NAME"
+      - name: Release notes from the changelog
+        run: |
+          python - <<'PY' > notes.md
+          import os, re
+          version = os.environ["GITHUB_REF_NAME"][1:]
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|^\[[^\]]+\]: |\Z)", text, re.M | re.S)
+          print(m.group(1).strip() if m else "")
+          PY
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

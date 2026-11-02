@@ -1,5 +1,5 @@
 # Purpose:       Makes the firmware installable via OTA from the stock Shelly firmware (partition layout).
-# Requires:      plug-m/v3.yaml
+# Requires:      plug-m/rev3.yaml
 # Chip:          esp32-c3
 # Substitutions: none
 #

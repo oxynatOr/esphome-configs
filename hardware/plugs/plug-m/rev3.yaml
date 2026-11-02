@@ -14,8 +14,8 @@ substitutions:
   ntc_attenuation: 12db
 
 packages:
-  bl0942: github://oxynatOr/esphome-configs/hardware/power-monitoring/bl0942.yaml@v0.1.0
-  ntc: github://oxynatOr/esphome-configs/hardware/sensors/ntc-temperature.yaml@v0.1.0
+  bl0942: !include ../../power-monitoring/bl0942.yaml
+  ntc: !include ../../sensors/ntc-temperature.yaml
 
 esp32:
   board: esp32-c3-devkitm-1

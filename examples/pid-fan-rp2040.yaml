@@ -15,7 +15,7 @@ sensor:
     update_interval: 10s
 
 packages:
-  board: github://oxynatOr/esphome-configs/hardware/boards/rp2040.yaml@v0.1.0
-  i18n: github://oxynatOr/esphome-configs/i18n/en.yaml@v0.1.0
-  pid_fan: github://oxynatOr/esphome-configs/hardware/controllers/pid-fan.yaml@v0.1.0
-  fan_pwm: github://oxynatOr/esphome-configs/hardware/controllers/fan-pwm-rp2040.yaml@v0.1.0
+  board: !include ../hardware/boards/rp2040.yaml
+  i18n: !include ../i18n/en.yaml
+  pid_fan: !include ../hardware/controllers/pid-fan.yaml
+  fan_pwm: !include ../hardware/controllers/fan-pwm-rp2040.yaml

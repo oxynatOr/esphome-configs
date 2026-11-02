@@ -1,5 +1,5 @@
 # Purpose:       Status display on the single RGB LED: effects Live Current, Live Power, Live Temperature plus fault/warning/status colours.
-# Requires:      relay-protection.yaml, status.yaml, plug-m/v3.yaml (id rgb_lights, relay, bcurrent, bpower, ntc_temp)
+# Requires:      relay-protection.yaml, status.yaml, plug-m/rev3.yaml (id rgb_lights, relay, bcurrent, bpower, ntc_temp)
 # Chip:          esp32
 # Substitutions:
 #   plug_warn_ratio: 0.8 - pre-warning at this fraction of a limit

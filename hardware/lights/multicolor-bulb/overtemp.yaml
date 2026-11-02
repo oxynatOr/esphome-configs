@@ -1,5 +1,5 @@
 # Purpose:       Over-temperature protection for the Multicolor Bulb: reduces the brightness above a chip temperature, switches the light off above a second one. UNTESTED.
-# Requires:      multicolor-bulb/v3.yaml (outputs out_r, out_g, out_b, out_white and the light bulb), i18n/en.yaml
+# Requires:      multicolor-bulb/rev3.yaml (outputs out_r, out_g, out_b, out_white and the light bulb), i18n/en.yaml
 # Chip:          esp32-c3
 # Substitutions:
 #   overtemp_warn:       75 - degC: start reducing the brightness

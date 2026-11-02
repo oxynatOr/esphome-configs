@@ -17,6 +17,6 @@ sensor:
     update_interval: 10s
 
 packages:
-  i18n: github://oxynatOr/esphome-configs/i18n/en.yaml@v0.1.0
-  pwm: github://oxynatOr/esphome-configs/hardware/controllers/fan-pwm-ledc.yaml@v0.1.0
-  autotune: github://oxynatOr/esphome-configs/hardware/controllers/pid-autotune.yaml@v0.1.0
+  i18n: !include ../i18n/en.yaml
+  pwm: !include ../hardware/controllers/fan-pwm-ledc.yaml
+  autotune: !include ../hardware/controllers/pid-autotune.yaml

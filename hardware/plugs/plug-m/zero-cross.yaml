@@ -1,5 +1,5 @@
 # Purpose:       Zero-cross switching of the relay (third-party component).
-# Requires:      plug-m/v3.yaml
+# Requires:      plug-m/rev3.yaml
 # Chip:          esp32-c3
 # Substitutions: none
 #

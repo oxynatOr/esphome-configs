@@ -1,19 +1,35 @@
 # Changelog
 
-All notable changes are listed here. Versions follow SemVer, tags look like `v1.2.3`.
-`scripts/bump-tag.py` moves the `[Unreleased]` entries under the new version.
+All notable changes are listed here, newest first. Versions follow SemVer (`MAJOR.MINOR.PATCH`), tags look like `v1.2.3`.
+New entries go under `## [Unreleased]`; `scripts/release.py` moves them under the new version. Breaking changes are marked **Breaking**.
 
 ## [Unreleased]
 
 ### Added
-- Devices moved here from the example configs of free-shelly-ota: Shelly Power Strip 4 Gen4 (`projects/power-strip/v4.yaml`, hardware in `hardware/plugs/power-strip/`),
-  Shelly Multicolor Bulb E27 Gen3 (`projects/multicolor-bulb/v3.yaml`, hardware in `hardware/lights/multicolor-bulb/`, KP18068 driver and `rgbw_ct_table` light from
-  `oxynatOr/esphome-kp18058`, pinned commit) and Shelly Duo Bulb E27 Gen3 (`projects/duo-bulb/v3.yaml`, hardware in `hardware/lights/duo-bulb/`). Each has an optional
+- `scripts/versions.py` lists every version number of the repository and the neighbouring repositories.
+- Devices moved here from the example configs of free-shelly-ota: Shelly Power Strip 4 Gen4 (`projects/power-strip/rev4.yaml`, hardware in `hardware/plugs/power-strip/`),
+  Shelly Multicolor Bulb E27 Gen3 (`projects/multicolor-bulb/rev3.yaml`, hardware in `hardware/lights/multicolor-bulb/`, KP18068 driver and `rgbw_ct_table` light from
+  `oxynatOr/esphome-kp18058`, pinned commit) and Shelly Duo Bulb E27 Gen3 (`projects/duo-bulb/rev3.yaml`, hardware in `hardware/lights/duo-bulb/`). Each has an optional
   `ota-stock-layout.yaml` for the install over OTA from the stock firmware (needs the stock CSV from `ota.py partition-csv`).
 - New function folder `hardware/lights/`: the light effects as packages (`effects/`: daylight by time and by sun, night by time and by sun, scenes, sunrise alarm),
   and for the Multicolor Bulb over-temperature protection and a dim range. `examples/multicolor-bulb-full.yaml` includes all of them.
 - Texts for these devices in `i18n/en.yaml` (`txt_strip_*`, `txt_light_*`, effect names included). No German overrides yet.
-- Documents `docs/power-strip-v4.md`, `docs/multicolor-bulb-v3.md` and `docs/duo-bulb-v3.md` (pins, status, what is untested).
+- Documents `docs/power-strip-rev4.md`, `docs/multicolor-bulb-rev3.md` and `docs/duo-bulb-rev3.md` (pins, status, what is untested).
+- `docs/plug-s-rev3.md` (ported Plug S documentation), `hardware/sensors/bmp280.yaml`, IIR filter and oversampling options for the BME280.
+
+### Changed
+- Documentation: the README (English and German) shows the adoption stub with its release tag, the clone form, the long remote form with `vars:` and the language
+  packages with relative includes. The device pages of the Power Strip, Multicolor Bulb and Duo Bulb have an `ESPHome config` block and link to the free-shelly-ota device
+  pages for the OTA commands instead of copying them. All pages follow one Markdown style (CONVENTIONS.md, Documents), checked by `scripts/check.py`. Not breaking: text only.
+- **Breaking:** hardware revision files are named `rev<N>.yaml` instead of `v<N>.yaml` (`projects/plug-m/rev3.yaml`, `hardware/plugs/plug-m/rev3.yaml`, ...), so they cannot be
+  mistaken for releases. `esphome.name` and `esphome.project.name` change accordingly (`ioxys.plug-m-rev3`); a device adopted before has to be adopted again.
+- Versioning: one number for the repository. New `VERSION` and `.esphome-version`; `scripts/release.py` (replaces `bump-tag.py`) is the only thing that writes version
+  numbers, `scripts/check.py` fails when `VERSION`, `project.version`, the tag in `package_import_url`, `min_version` and the changelog disagree, and
+  `.github/workflows/release.yaml` checks a pushed tag and publishes the GitHub release. Every project now has `esphome.min_version`. See CONVENTIONS.md, Versioning.
+- **Breaking** for anyone who includes single files from outside the repository: files of the repository include each other with relative `!include` paths instead of
+  `github://...@tag`. One tag now covers the whole tree and a local clone works without pushing. Only `package_import_url` keeps the `github://` form.
+  Stubs adopted at `v0.1.0` keep working because they pin that tag.
+- `check.py` rejects `github://` references to this repository and include targets that do not exist; its ESPHome validation no longer needs to rewrite references.
 
 ### Fixed
 - `hardware/plugs/plug-m/ota-stock-layout.yaml`: together with the project it failed with "ID ota_esphome redefined" (a second `platform: esphome` entry does not merge
@@ -33,4 +49,4 @@ All notable changes are listed here. Versions follow SemVer, tags look like `v1.
   NOUS A1T, Gosund SP1, Meross-style CSE7766 plug.
 - UI: colour palettes.
 - Languages: English reference and German overrides.
-- Tooling: `scripts/check.py`, `scripts/bump-tag.py`, `scripts/gen-catalog.py` and templates.
+- Tooling: `scripts/check.py`, `scripts/bump-tag.py` (now `scripts/release.py`), `scripts/gen-catalog.py` and templates.

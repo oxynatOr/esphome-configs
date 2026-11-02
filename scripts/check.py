@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Consistency checks for esphome-configs (see CONVENTIONS.md).
 
-Usage: python scripts/check.py [--esphome]
+Usage: python scripts/check.py [--esphome] [--tag vX.Y.Z]
   --esphome  additionally run `esphome config` for every file in projects/ and examples/
              (needs esphome installed and a secrets.yaml next to the repo root)
+  --tag      CI on a tag push: the tag must be v<VERSION>
 """
 import importlib.util
 import re
@@ -29,6 +30,15 @@ IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 MAC_RE = re.compile(r"\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b")
 SECRET_RE = re.compile(r"!secret\s+([^\s#]+)")
 TXT_REF_RE = re.compile(r"\$\{?(txt_[a-z0-9_]+)\}?")
+SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
+SEMVER_TAG_RE = re.compile(r"^v\d+\.\d+\.\d+$")
+COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
+COMPONENT_REF_RE = re.compile(r"source:\s*github://([^/\s\"']+/[^/@\s\"']+)@([A-Za-z0-9._-]+)")
+ESPHOME_VERSION_RE = re.compile(r"^(\d{4})\.(\d{1,2})\.\d+$")
+REPO_NAME = "esphome-configs"
+REPO_REF_RE = re.compile(rf"github://[^/\s\"']+/{REPO_NAME}/")
+INCLUDE_RE = re.compile(r"!include\s+([^\s{#]+\.yaml)")
+FILE_KEY_RE = re.compile(r"^\s*file:\s*([^\s#]+\.yaml)\s*$", re.M)
 GITREF_RE = re.compile(r"github://([^/\s\"']+)/([^/\s\"']+)/([^\s\"'@]+)@([A-Za-z0-9._-]+)")
 
 
@@ -78,8 +88,8 @@ def subs_of(data):
 
 def main():
     run_esphome = "--esphome" in sys.argv
+    tag = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else None
     parsed = {}
-    refs = {}
 
     for path in yaml_files():
         rel = path.relative_to(ROOT)
@@ -92,6 +102,8 @@ def main():
                 err(path, f"directory '{part}' is not kebab-case")
         if not KEBAB.match(path.stem):
             err(path, "file name is not kebab-case")
+        if re.fullmatch(r"v\d+", path.stem):
+            err(path, "revision files are named rev<N>.yaml, not v<N> (v<N> looks like a release)")
 
         # parse
         try:
@@ -127,23 +139,34 @@ def main():
         for mac in MAC_RE.findall(text):
             err(path, f"MAC address '{mac}' must not be committed")
 
-        # remote refs
-        if top in TAG_DIRS:
-            for _owner, _repo, _file, ref in GITREF_RE.findall(text):
-                refs.setdefault(ref, []).append(path)
+        # references between repository files must be relative includes; github:// is only for package_import_url
+        for line in text.splitlines():
+            if REPO_REF_RE.search(line) and not line.lstrip().startswith("package_import_url"):
+                err(path, f"use a relative !include instead of a github:// reference to this repository: {line.strip()[:90]}")
+        if top != "templates":
+            for target in INCLUDE_RE.findall(text) + FILE_KEY_RE.findall(text):
+                if "${" in target or target.startswith(("/", "http")):
+                    continue
+                if not (path.parent / target).is_file():
+                    err(path, f"!include target '{target}' does not exist")
+
+        # package_import_url must not point to a moving branch
+        for line in text.splitlines():
+            m = GITREF_RE.search(line)
+            if m and m.group(4) in ("main", "master"):
+                err(path, f"reference @{m.group(4)} is not allowed, use a release tag")
+            # external components of other repositories: a release tag or a full commit, never a branch
+            m = COMPONENT_REF_RE.search(line)
+            if m and not (SEMVER_TAG_RE.match(m.group(2)) or COMMIT_RE.match(m.group(2))):
+                err(path, f"external component {m.group(1)} is pinned to '{m.group(2)}': use a release tag (vX.Y.Z) or a full commit hash")
 
         # projects
         if top == "projects":
             check_project(path, rel, data)
 
-    # tag consistency
-    for bad in ("main", "master"):
-        for p in refs.get(bad, []):
-            err(p, f"reference @{bad} is not allowed, use a release tag")
-    if len(refs) > 1:
-        err(ROOT / "README.md", f"mixed @refs in one release: {sorted(refs)}")
-
+    check_versions(parsed, tag)
     check_i18n(parsed)
+    check_markdown()
     check_catalog()
 
     if run_esphome:
@@ -156,6 +179,71 @@ def main():
         return 1
     print(f"OK ({len(parsed)} YAML files checked)")
     return 0
+
+
+def read_single_line(name):
+    """first line of a one-value file in the repository root (VERSION, .esphome-version), or None"""
+    f = ROOT / name
+    if not f.is_file():
+        errors.append(f"{name}: file is missing")
+        return None
+    return f.read_text(encoding="utf-8").strip()
+
+
+def check_versions(parsed, tag):
+    """One number for the whole repository (see CONVENTIONS.md, Versioning).
+
+    VERSION is the last released version. Every project, every package_import_url and the changelog must agree with it;
+    scripts/release.py is the only thing that writes these numbers.
+    """
+    version = read_single_line("VERSION")
+    if version is not None and not SEMVER_RE.match(version):
+        errors.append(f"VERSION: '{version}' is not MAJOR.MINOR.PATCH")
+        version = None
+    esphome_version = read_single_line(".esphome-version")
+    min_version = None
+    if esphome_version is not None:
+        m = ESPHOME_VERSION_RE.match(esphome_version)
+        if m:
+            min_version = f"{m.group(1)}.{m.group(2)}.0"
+        else:
+            errors.append(f".esphome-version: '{esphome_version}' is not YYYY.M.P")
+    if version is None:
+        return
+
+    if tag is not None and tag != f"v{version}":
+        errors.append(f"tag {tag} does not match VERSION {version} (expected v{version})")
+
+    for path, data in parsed.items():
+        rel = path.relative_to(ROOT)
+        if rel.parts[0] != "projects" or not isinstance(data, dict):
+            continue
+        esphome = data.get("esphome") or {}
+        project_version = str((esphome.get("project") or {}).get("version", ""))
+        if project_version != version:
+            err(path, f"esphome.project.version '{project_version}' differs from VERSION {version}")
+        m = GITREF_RE.search(str((data.get("dashboard_import") or {}).get("package_import_url", "")))
+        if m and m.group(4) != f"v{version}":
+            err(path, f"package_import_url tag '@{m.group(4)}' differs from v{version}")
+        if min_version and str(esphome.get("min_version", "")) != min_version:
+            err(path, f"esphome.min_version '{esphome.get('min_version')}' differs from {min_version} (from .esphome-version)")
+
+    for d in ("templates", "examples"):
+        for path in sorted((ROOT / d).rglob("*.yaml")):
+            for found in re.findall(r'^\s*version:\s*"(\d+\.\d+\.\d+)"', path.read_text(encoding="utf-8"), re.M):
+                if found != "0.0.0":
+                    err(path, f"version '{found}' - templates and examples carry the placeholder 0.0.0")
+
+    log = ROOT / "CHANGELOG.md"
+    if not log.is_file():
+        errors.append("CHANGELOG.md: file is missing")
+        return
+    heads = re.findall(r"^## \[([^\]]+)\]", log.read_text(encoding="utf-8"), re.M)
+    if not heads or heads[0] != "Unreleased":
+        errors.append("CHANGELOG.md: the first heading must be '## [Unreleased]'")
+    released = [h for h in heads if SEMVER_RE.match(h)]
+    if not released or released[0] != version:
+        errors.append(f"CHANGELOG.md: the newest released heading is '{released[0] if released else None}', VERSION is {version}")
 
 
 def check_project(path, rel, data):
@@ -194,6 +282,59 @@ def check_i18n(parsed):
                 err(path, f"uses ${{{ref}}} which is not defined in en.yaml")
 
 
+def md_files():
+    yield from sorted(ROOT.glob("*.md"))
+    yield from sorted((ROOT / "docs").glob("*.md"))
+
+
+def md_slug(heading):
+    """GitHub anchor of a heading"""
+    return re.sub(r"[^\w\- ]", "", heading.replace("`", "").strip().lower()).replace(" ", "-")
+
+
+def check_markdown():
+    """Markdown style of the documents (CONVENTIONS.md, Documents): characters, list markers, personal data, links and anchors"""
+    texts = {p: p.read_text(encoding="utf-8") for p in md_files()}
+    anchors = {}
+    for p, text in texts.items():
+        fenced, found = False, set()
+        for line in text.splitlines():
+            if line.startswith("```"):
+                fenced = not fenced
+            elif not fenced and (m := re.match(r"#{1,6}\s+(.*)", line)):
+                found.add(md_slug(m.group(1)))
+        anchors[p] = found
+    for p, text in texts.items():
+        fenced = False
+        for n, line in enumerate(text.splitlines(), 1):
+            if line.startswith("```"):
+                fenced = not fenced
+                continue
+            where = f"line {n}"
+            if "—" in line or re.search("[‘’“”]", line) or "→" in line:
+                err(p, f"{where}: no em dash, curly quote or arrow in prose (use a colon, comma, straight quotes or words)")
+            if fenced:
+                continue
+            if re.match(r"\s*\*\s", line):
+                err(p, f"{where}: list items start with '-', not '*'")
+            if re.match(r"\|(-+\|)+$", line):
+                err(p, f"{where}: table separator is '| --- |'")
+            for mac in MAC_RE.findall(line):
+                err(p, f"{where}: MAC address '{mac}' must not be committed")
+            for ip in IP_RE.findall(line):
+                if not ip.startswith(DOC_IP_PREFIXES) and not re.fullmatch(r"\d{4}\.\d+\.\d+\.\d+", ip):
+                    err(p, f"{where}: IP address '{ip}' (use documentation ranges 192.0.2.x etc.)")
+            for target in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`]*`", "", line)):
+                if target.startswith(("http://", "https://", "mailto:")):
+                    continue
+                file_part, _, anchor = target.partition("#")
+                dest = (p.parent / file_part).resolve() if file_part else p
+                if not dest.exists():
+                    err(p, f"{where}: link target '{target}' does not exist")
+                elif anchor and dest.suffix == ".md" and dest in anchors and anchor not in anchors[dest]:
+                    err(p, f"{where}: anchor '#{anchor}' not found in {dest.name}")
+
+
 def check_catalog():
     """docs/CATALOG.md must match the header blocks (python scripts/gen-catalog.py)"""
     spec = importlib.util.spec_from_file_location("gen_catalog", ROOT / "scripts" / "gen-catalog.py")
@@ -212,17 +353,11 @@ def run_esphome_config():
     if not (ROOT / "secrets.yaml").exists():
         errors.append("--esphome needs secrets.yaml (copy secrets.example.yaml)")
         return
-    # remote refs (github://owner/repo/<path>@tag) are replaced by local includes in a temp copy
+    # work on a temp copy so that esphome's .esphome build folders and the secrets copies stay out of the repository
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        ref_line = re.compile(r"^(\s*(?!package_import_url)[A-Za-z0-9_-]+:\s*)github://[^/\s]+/[^/\s]+/(\S+?)@\S+\s*$", re.M)
         for d in ("core", "hardware", "i18n", "projects", "examples"):
-            for src in (ROOT / d).rglob("*.yaml"):
-                dst = tmp / src.relative_to(ROOT)
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                text = src.read_text(encoding="utf-8")
-                text = ref_line.sub(lambda m: f"{m.group(1)}!include {(tmp / m.group(2)).as_posix()}", text)
-                dst.write_text(text, encoding="utf-8", newline="\n")
+            shutil.copytree(ROOT / d, tmp / d)
         targets = sorted((tmp / "projects").rglob("*.yaml")) + sorted((tmp / "examples").rglob("*.yaml"))
         for path in targets:
             shutil.copy(ROOT / "secrets.yaml", path.parent / "secrets.yaml")  # !secret is resolved next to the main config

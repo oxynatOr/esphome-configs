@@ -18,19 +18,21 @@ Use `python scripts/gen-catalog.py` output (`docs/CATALOG.md`) to see what alrea
 
 ## Variants
 | Axis | Example | Location |
-|---|---|---|
+| --- | --- | --- |
 | Chip | ESP32, ESP8266, RP2040 | `hardware/boards/<chip>.yaml` |
-| Hardware revision | v2, v3 | `hardware/<family>/<model>/vN.yaml` (includes its board) |
-| Software version | 1.0, 1.1 | git tags only, never folders |
+| Hardware revision | rev2, rev3 (the hardware generation, not a release) | `hardware/<family>/<model>/revN.yaml` (includes its board) |
+| Release of this repository | 0.2.0, 0.2.1 | git tag `vX.Y.Z` plus `VERSION`, never folders (see Versioning) |
 
 ## Naming
 - Files and directories: `kebab-case`. `.yaml` extension only.
 - `id:` values and substitution names: `snake_case`, substitutions prefixed with their module (`wifi_static_ip`).
 - User-visible texts: substitutions `txt_<module>_<name>`, defined in `i18n/`.
-- `esphome.project.name`: `ioxys.<kebab-name>-<revision>`, one per adoptable file.
+- `esphome.project.name`: `ioxys.<kebab-name>-rev<N>`, one per adoptable file.
 - Contract ids that a device family shares (plugs): `relay`, `bvoltage`, `bcurrent`, `bpower`, `benergy`, `ntc_temp`,
   `temp_analog_reading`, `rgb_lights`, `fault_lock`. Lights: the light is `bulb`, the time is `homeassistant_time` (core/time-homeassistant.yaml), the sun
   is `ha_sun` (lights/effects/daylight-sun.yaml). Modules rely on them; do not rename.
+
+- Revision files are named `rev<N>.yaml` (never `vN`, which looks like a release); `check.py` enforces it.
 
 ## File layout
 - Every file starts with the header block (within the first 15 lines):
@@ -49,8 +51,8 @@ Use `python scripts/gen-catalog.py` output (`docs/CATALOG.md`) to see what alrea
   ```
 - Entity names inside such a module are short (`Voltage`, `Cell 3 Voltage`); the sub-device carries the context.
 - Single-instance hardware (BL0942, NTC, relay, diagnostics) attaches to the main device, no `device_id`.
-- Instances are included with `vars:` (local `!include` with `file:` + `vars:`; remote packages use the long
-  form with `files: - path: ... vars:`). The `github://` shorthand cannot take vars.
+- Instances are included with `vars:`: `!include` with `file:` + `vars:` locally, and for a module taken from the remote
+  repository the long form `url:` / `ref:` / `files: - path: ... vars:`. The `github://` shorthand cannot take vars.
 - A device that several modules share (CT clamps) is created once by the device config; modules take its id as a substitution.
 
 ## Hooks into other components
@@ -62,10 +64,16 @@ Use `python scripts/gen-catalog.py` output (`docs/CATALOG.md`) to see what alrea
 - Only `!secret wifi_ssid`, `wifi_password` and `wifi_ap_password` are allowed.
 - No real IPs (use 192.0.2.x, 198.51.100.x, 203.0.113.x), MACs, keys, names or passwords.
 
-## Remote references
-- Between files inside this repo always `github://OWNER/esphome-configs/<path>@<tag>`, never `@main`.
-- All refs in one release use the same tag; `scripts/bump-tag.py` changes them together.
-- Adoptable files must have `dashboard_import.package_import_url` pointing to themselves.
+## References between files
+- Files of this repository include each other with **relative** `!include` paths
+  (`packages: protection: !include ../../hardware/plugs/common/relay-protection.yaml`), never with `github://`.
+  ESPHome resolves them inside a remote package as well (tested with 2026.9.1), so one tag gives the whole tree and a
+  local clone works without pushing. `check.py` rejects `github://` references to this repository and include targets that do not exist.
+- The only `github://` reference is `dashboard_import.package_import_url` of a project; it carries the release tag
+  and points to the file itself. `scripts/release.py` changes all of them together, never `@main`.
+- `import_full_config` stays `false`: a copied project file would lose its relative includes.
+- Using a module outside the repository (your own device config): include it from a local clone
+  (`!include esphome-configs/hardware/...`) or via the long remote form with `url:` / `ref:` / `files:`.
 - Remote packages cannot ship local files (images, C++ headers, partition tables). Such things stay in the private repo
   or become an external component.
 
@@ -73,6 +81,21 @@ Use `python scripts/gen-catalog.py` output (`docs/CATALOG.md`) to see what alrea
 - `en.yaml` has every key, other languages only override. Keys unknown to `en.yaml` are errors.
 - Included as packages (`i18n_base` first, language after); never via `!include` of a single block.
 - Effect names that code compares as strings (`"Live Current"`) stay literal.
+
+## Documents
+Same style as the neighbouring project free-shelly-ota. `scripts/check.py` enforces the mechanical part for `*.md` in the root and in `docs/`.
+- English, plain and short: say what to do, then why. `README.de.md` is the German twin. No marketing words.
+- No em dashes, curly quotes or arrows in prose (`←` only in the link row). Dates as `2026-10-23`. Commands, flags, file names, keys and
+  hex values in backticks. Placeholders in angle brackets (`<device IP>`), never a real IP, MAC, SSID or key.
+- Page order: `# Title` (sentence case), the link row (`[← README](../README.md) · [Catalog](CATALOG.md)`), one intro paragraph, `##` sections, `---` and the link row again.
+  Device pages use, where they apply: Before you start, Files, ESPHome config, Pins, Flash it, Notes for this device. Extra sections follow.
+- Lists start with `-`, a fact with a lead-in: `- **Wipes settings.** Rest of the sentence.` Checks are task lists (`- [ ] ...`).
+  Tables use `| --- |` and short cells. Numbered steps start with a bold verb, a code block under a step is indented by 3 spaces.
+- Notes are GitHub alerts, one idea each: `> [!NOTE]` for the test status of a device, `> [!IMPORTANT]`, `> [!TIP]`, `> [!WARNING]`.
+- Say how you know it. What was read from firmware and not measured is "not confirmed"; say what was not checked.
+- Commands of other projects (for example `ota.py` of free-shelly-ota) are not copied here; link to their device page instead.
+- Code blocks with YAML have the language tag and are tried with `esphome config` before they are committed.
+- The catalog `docs/CATALOG.md` is generated; change `scripts/gen-catalog.py`, not the file.
 
 ## Validation
 - `python scripts/check.py` - conventions (fast, run it after every change).
@@ -83,7 +106,37 @@ Use `python scripts/gen-catalog.py` output (`docs/CATALOG.md`) to see what alrea
   if they point to a missing install, and keep `PLATFORMIO_CORE_DIR` short (the RP2040 toolchain clone fails on long paths).
 - New module = new example in `examples/` (two instances for multi-instance modules).
 
-## Releases
-- SemVer tags `vX.Y.Z`. Breaking change = major. Never delete or move a tag.
-- Write the changes under `## [Unreleased]` in `CHANGELOG.md`.
-- `python scripts/bump-tag.py X.Y.Z --owner <github-user> --apply --git`, review, then push the branch and the tag.
+## Versioning
+**One number for the whole repository.** `VERSION` holds the last released version; the tag `vX.Y.Z`, `esphome.project.version`
+of every project, the tag in every `package_import_url` and the newest `CHANGELOG.md` heading carry exactly that number.
+`python scripts/check.py` fails if one of them differs, and CI refuses a tag that does not match.
+
+- **Format:** `MAJOR.MINOR.PATCH`, three numbers (no fourth part, no leading `v` in files). `0.0.0` is only the placeholder in
+  `templates/` and `examples/`, never a release.
+- **Only `scripts/release.py` writes version numbers**, in a release commit of its own. Feature branches and PRs never touch
+  `VERSION`, `project.version`, the tag in a URL or a changelog heading; they only add lines under `## [Unreleased]`.
+- **Which number rises** (below 1.0.0 a breaking change also raises MINOR):
+
+  | Change | Examples | Bump |
+  |---|---|---|
+  | Bug fix, same interface | wrong filter, typo in code, docs | PATCH: 0.5.4 -> 0.5.5 |
+  | New module, device, project, entity, or an optional substitution with a default | BMP280, Multicolor Bulb | MINOR: 0.5.4 -> 0.6.0 |
+  | Break: renamed or removed substitution, id or `txt_` key, changed default behaviour, moved file, changed `project.name` | relative includes, `revN` files renamed | MINOR below 1.0.0, MAJOR from 1.0.0 |
+
+  Example: everything is at 0.5.4, a sensor template gets fixed -> release 0.5.5. All projects then show 0.5.5, also those that do not
+  use the sensor; `python scripts/release.py --affected` lists which projects really changed.
+- **Releasing:** `python scripts/release.py X.Y.Z` (dry run), `... --apply --git` (writes the numbers, `check.py`, release commit and
+  annotated tag). It only works on a clean `main` that is not behind `origin/main`, never pushes, and prints the push commands.
+  Pushing the tag starts `.github/workflows/release.yaml`, which checks it again and publishes the GitHub release from the changelog.
+- **Changelog:** Keep a Changelog sections `Added`, `Changed`, `Fixed`, `Removed`; mark breaking changes **Breaking** and say what to do.
+- **Test phase (before 1.0.0):** every device test that leads to a fix is a PATCH release (0.2.1, 0.2.2, ...); a new module or device is a MINOR release.
+- **1.0.0** only when the main devices have run on real hardware.
+- **Never delete or move a tag.** Adopted stubs and clones pin them.
+- **A release changes no device by itself.** A stub (`...@v0.1.5`) keeps its tag until you edit it; a local clone follows what is checked out
+  (`git pull` / `git checkout vX.Y.Z`); the firmware changes only when you compile and install it.
+- **Compatibility:** `.esphome-version` is the ESPHome release this repository is tested with. Every project gets
+  `esphome.min_version: "<year>.<month>.0"` of it (written by `release.py`, checked by `check.py`); CI installs exactly that version.
+- **External components** (other repositories such as `esphome-kp18058`) have their own numbers and are pinned by release tag
+  (`vX.Y.Z`) or full commit hash, never by branch. The pinned tag is named in the module header and in the changelog.
+- **Words:** *release* = this repository's `X.Y.Z`; *revision* = hardware generation (`rev3`); *tested with* = `.esphome-version`;
+  *component tag* = a pinned tag of another repository.

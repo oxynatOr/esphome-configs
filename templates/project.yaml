@@ -3,19 +3,21 @@
 # Chip:          <set by the revision file>
 # Substitutions: none
 #
-# Replace OWNER, <name> and the tag. All @refs must use the same release tag, never @main.
+# Copy to projects/<family>/<revision>.yaml and replace OWNER, <family>, <revision> and <name>.
+# Files of this repository are included with relative paths (../../ leads from projects/<family>/ to the root).
 esphome:
   name: <name>
+  min_version: "2026.9.0"   # from .esphome-version, release.py keeps it current
   project:
     name: "ioxys.<name>"
-    version: "0.0.0"
+    version: "0.0.0"   # placeholder: release.py writes the real version
 
 dashboard_import:
-  package_import_url: github://OWNER/esphome-configs/projects/<name>.yaml@v0.0.0
+  package_import_url: github://OWNER/esphome-configs/projects/<family>/<revision>.yaml@v0.0.0
   import_full_config: false
 
 packages:
-  api: github://OWNER/esphome-configs/core/api.yaml@v0.0.0
-  ota: github://OWNER/esphome-configs/core/ota.yaml@v0.0.0
-  i18n_base: github://OWNER/esphome-configs/i18n/en.yaml@v0.0.0
-  # i18n_lang: github://OWNER/esphome-configs/i18n/de.yaml@v0.0.0   # remove = English
+  api: !include ../../core/api.yaml
+  ota: !include ../../core/ota.yaml
+  i18n_base: !include ../../i18n/en.yaml
+  # i18n_lang: !include ../../i18n/de.yaml   # remove = English

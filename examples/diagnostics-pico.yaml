@@ -8,8 +8,8 @@ logger:
 
 
 packages:
-  board: github://oxynatOr/esphome-configs/hardware/boards/rp2040.yaml@v0.1.0
-  i18n: github://oxynatOr/esphome-configs/i18n/en.yaml@v0.1.0
-  uptime: github://oxynatOr/esphome-configs/hardware/diagnostics/uptime.yaml@v0.1.0
-  wifi: github://oxynatOr/esphome-configs/hardware/diagnostics/wifi.yaml@v0.1.0
-  pico: github://oxynatOr/esphome-configs/hardware/diagnostics/pico.yaml@v0.1.0
+  board: !include ../hardware/boards/rp2040.yaml
+  i18n: !include ../i18n/en.yaml
+  uptime: !include ../hardware/diagnostics/uptime.yaml
+  wifi: !include ../hardware/diagnostics/wifi.yaml
+  pico: !include ../hardware/diagnostics/pico.yaml

@@ -1,0 +1,31 @@
+# Purpose:       Shelly Power Strip 4 Gen4 with four switched outlets, per-outlet metering, buttons and LED ring. Adoptable in the ESPHome dashboard.
+# Requires:      all packages below, i18n/en.yaml
+# Chip:          esp32-c6
+# Substitutions: none (for the install over OTA from the stock firmware add hardware/plugs/power-strip/ota-stock-layout.yaml, see docs/power-strip-rev4.md)
+esphome:
+  name: power-strip-rev4
+  friendly_name: Shelly Power Strip 4 Gen4
+  min_version: "2026.9.0"
+  project:
+    name: "ioxys.power-strip-rev4"
+    version: "0.1.0"
+
+dashboard_import:
+  package_import_url: github://oxynatOr/esphome-configs/projects/power-strip/rev4.yaml@v0.1.0
+  import_full_config: false
+
+wifi:
+  ap:
+
+captive_portal:
+
+packages:
+  i18n_base: !include ../../i18n/en.yaml
+  hardware: !include ../../hardware/plugs/power-strip/rev4.yaml
+  logger: !include ../../core/logger.yaml
+  api: !include ../../core/api.yaml
+  ota: !include ../../core/ota.yaml
+  safe_mode: !include ../../core/safe-mode.yaml
+  diag_uptime: !include ../../hardware/diagnostics/uptime.yaml
+  diag_wifi: !include ../../hardware/diagnostics/wifi.yaml
+  diag_esp32: !include ../../hardware/diagnostics/esp32.yaml

@@ -8,11 +8,11 @@ logger:
 
 
 packages:
-  board: github://oxynatOr/esphome-configs/hardware/boards/esp32.yaml@v0.1.0
-  i18n: github://oxynatOr/esphome-configs/i18n/en.yaml@v0.1.0
-  uptime: github://oxynatOr/esphome-configs/hardware/diagnostics/uptime.yaml@v0.1.0
-  wifi: github://oxynatOr/esphome-configs/hardware/diagnostics/wifi.yaml@v0.1.0
-  esp32: github://oxynatOr/esphome-configs/hardware/diagnostics/esp32.yaml@v0.1.0
-  time-sntp: github://oxynatOr/esphome-configs/core/time-sntp.yaml@v0.1.0
-  static: github://oxynatOr/esphome-configs/core/wifi/static.yaml@v0.1.0
-  preferences: github://oxynatOr/esphome-configs/core/preferences.yaml@v0.1.0
+  board: !include ../hardware/boards/esp32.yaml
+  i18n: !include ../i18n/en.yaml
+  uptime: !include ../hardware/diagnostics/uptime.yaml
+  wifi: !include ../hardware/diagnostics/wifi.yaml
+  esp32: !include ../hardware/diagnostics/esp32.yaml
+  time-sntp: !include ../core/time-sntp.yaml
+  static: !include ../core/wifi/static.yaml
+  preferences: !include ../core/preferences.yaml

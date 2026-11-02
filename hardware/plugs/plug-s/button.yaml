@@ -1,5 +1,5 @@
 # Purpose:       Button gestures: click toggles the relay, double click selects the next effect, triple click engages the child lock, long press acknowledges a fault.
-# Requires:      plug-s/v3.yaml, plug-s/led-status.yaml, relay-protection.yaml
+# Requires:      plug-s/rev3.yaml, plug-s/led-status.yaml, relay-protection.yaml
 # Chip:          esp32
 # Substitutions:
 #   plug_max_temp: used to refuse acknowledging a fault while still too hot (relay-protection.yaml)

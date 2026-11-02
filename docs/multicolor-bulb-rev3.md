@@ -1,19 +1,28 @@
 # Shelly Multicolor Bulb E27 Gen3 (RGBCCT)
 
+[← README](../README.md) · [Catalog](CATALOG.md) · [Conventions](../CONVENTIONS.md)
+
 Packages for the **Shelly Multicolor Bulb E27 Gen3** (ESP32-C3, 8 MB flash, KP18068 LED driver, RGB and one warm white LED).
 Moved here from the example configs of [free-shelly-ota](https://github.com/oxynatOr/free-shelly-ota), which installs ESPHome over the network.
 
-> **Status:** ESPHome runs on a real bulb. The owner tested the light on 2026-10-11 (channel order below confirmed) and flashed and ran the colour temperature
+> [!NOTE]
+> ESPHome runs on a real bulb. The owner tested the light on 2026-10-11 (channel order below confirmed) and flashed and ran the colour temperature
 > light on 2026-10-16. Not measured: colour accuracy against the stock firmware, the lowest dimming steps, the driver currents, the power consumption.
 > All optional packages are **untested** on the bulb. `python scripts/check.py --esphome` passes, also for `examples/multicolor-bulb-full.yaml` with every package, and that
 > example **compiles** together with `ota-stock-layout.yaml` (ESPHome 2026.10.0-dev, 947 KB of the 2.5 MB app slot). It was not flashed in this form.
 
+## Before you start
+
+- [ ] this repository is cloned into your ESPHome folder as `esphome-configs/` (see the [README](../README.md#use-it-from-your-own-esphome-folder)), or the bulb is adopted from `projects/multicolor-bulb/rev3.yaml`
+- [ ] `secrets.yaml` has `wifi_ssid` and `wifi_password`
+- [ ] for the install from the stock firmware: UART or USB access as your way back
+
 ## Files
 
 | File | Purpose |
-|---|---|
-| `projects/multicolor-bulb/v3.yaml` | Adoptable device: light, Home Assistant time, Wi-Fi diagnostics |
-| `hardware/lights/multicolor-bulb/v3.yaml` | Hardware: board, KP18068 driver, outputs, RGB + colour temperature light |
+| --- | --- |
+| `projects/multicolor-bulb/rev3.yaml` | Adoptable device: light, Home Assistant time, Wi-Fi diagnostics |
+| `hardware/lights/multicolor-bulb/rev3.yaml` | Hardware: board, KP18068 driver, outputs, RGB + colour temperature light |
 | `hardware/lights/multicolor-bulb/ota-stock-layout.yaml` | Optional: Shelly's partition table, for the install over OTA from the stock firmware |
 | `hardware/lights/multicolor-bulb/overtemp.yaml`, `dim-range.yaml` | Optional: over-temperature protection, dim range (only with gamma 2.8) |
 | `hardware/lights/effects/*.yaml` | Optional effects: daylight (time, sun), night (time, sun), scenes, sunrise alarm |
@@ -23,10 +32,19 @@ The driver and the light platform are **not** part of ESPHome. They live in [oxy
 (components `kp18058` and `rgbw_ct_table`); the hardware file pins the commit of its main branch of 2026-10-16. The bulb first ran an earlier local build
 of the component, so the pinned code itself has not been run on it. Its README covers the bus protocol, `ignore_ack` and troubleshooting.
 
+## ESPHome config
+
+```yaml
+packages:
+  bulb: !include esphome-configs/projects/multicolor-bulb/rev3.yaml
+  # optional, one line per package (see the table below)
+  daylight: !include esphome-configs/hardware/lights/effects/daylight.yaml
+```
+
 ## What is known
 
 | What | Value | Source |
-|---|---|---|
+| --- | --- | --- |
 | Chip | ESP32-C3, 8 MB flash, partition table at `0x10000` | boot log, official package |
 | LED driver bus | **SDA = GPIO4, SCL = GPIO5**, 100 kHz in the stock firmware | stock boot log `I2C0: init ok (SDA: 4, SCL: 5, freq: 100000)` |
 | LED driver | **KP18068** (5-channel LED driver) | marking `KP18068ESP` read on the board by the owner |
@@ -44,7 +62,7 @@ Read from the stock 2.0.1 firmware. Two exclusive modes, like the Color and Whit
 - **Colour temperature 2700-6500 K:** a 9-point table of 10-bit levels, interpolated, times brightness (the gains are not applied here):
 
 | K | 2700 | 3000 | 3500 | 4000 | 4500 | 5000 | 5700 | 6000 | 6500 |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | white (OUT4 = OUT5) | 1023 | 635 | 483 | 451 | 494 | 490 | 441 | 426 | 425 |
 | blue (OUT1) | 0 | 86 | 112 | 182 | 220 | 240 | 267 | 325 | 366 |
 | red (OUT2) | 0 | 325 | 314 | 361 | 100 | 17 | 0 | 0 | 0 |
@@ -61,7 +79,7 @@ All untested on the bulb; each file has its settings in its header. They need th
 (`core/time-homeassistant.yaml`, included by the project).
 
 | File | What it adds |
-|---|---|
+| --- | --- |
 | `effects/daylight.yaml` | Effect "Daylight": warm, then cool, then warm again between two clock times |
 | `effects/daylight-sun.yaml` | Effect "Daylight (sun)": follows the real sun, **set your coordinates first** |
 | `effects/scenes.yaml` | Effects Relax, Reading, Focus, Energize, Sunset, Night light, Candle |
@@ -71,13 +89,25 @@ All untested on the bulb; each file has its settings in its header. They need th
 | `multicolor-bulb/overtemp.yaml` | Chip temperature, dims above 75 degC, light off at 90 degC (the chip, not the LEDs) |
 | `multicolor-bulb/dim-range.yaml` | Floor and ceiling for the outputs, only needed with gamma 2.8 |
 
+## Flash it
 
-## Install over OTA from the stock firmware
+Installing over the network from the stock firmware is done with free-shelly-ota. Its
+[RGBCCTBulbG3 device page](https://github.com/oxynatOr/free-shelly-ota/blob/main/docs/devices/RGBCCTBulbG3.md) has the commands, the log lines to look for
+and the way back. This repository adds one thing: the partition table of the stock firmware.
 
-1. `python ota.py partition-csv RGBCCTBulbG3 -o RGBCCTBulbG3-stock.csv` (in a clone of free-shelly-ota), next to your YAML.
-2. Add `hardware/lights/multicolor-bulb/ota-stock-layout.yaml` to your config as a package.
-3. Compile, then `ota.py build RGBCCTBulbG3 app.ota.bin --esphome-factory app.factory.bin --esphome-yaml <your yaml>` and `ota.py send`; it checks that the installer writes to
-   slot 0 and tells you when to run `ota.py restore` first. The [device page](https://github.com/oxynatOr/free-shelly-ota/blob/main/docs/devices/RGBCCTBulbG3.md) has the
-   commands and the log lines. Keep UART or USB access as your way back.
+1. **Get the table** `RGBCCTBulbG3-stock.csv` next to your YAML (the device page says where it comes from).
+2. **Add the layout** as a package after the project:
 
-The Duo Bulb has a different lamp module (two PWM pins, no I2C): see [duo-bulb-v3.md](duo-bulb-v3.md).
+   ```yaml
+   packages:
+     bulb: !include esphome-configs/projects/multicolor-bulb/rev3.yaml
+     ota_layout: !include esphome-configs/hardware/lights/multicolor-bulb/ota-stock-layout.yaml
+   ```
+
+3. **Compile and send** as described on the device page. Keep UART or USB access as your way back.
+
+The Duo Bulb has a different lamp module (two PWM pins, no I2C): see [duo-bulb-rev3.md](duo-bulb-rev3.md).
+
+---
+
+[← README](../README.md) · [Catalog](CATALOG.md) · [Conventions](../CONVENTIONS.md)

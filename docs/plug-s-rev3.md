@@ -1,5 +1,7 @@
 # Shelly Plug S Gen3 (and the shared plug logic of the Plug M)
 
+[← README](../README.md) · [Catalog](CATALOG.md) · [Conventions](../CONVENTIONS.md)
+
 Packages for the **Shelly Plug S Gen3** (ESP32-C3, BL0942 energy meter, NTC, 4x WS2812 LED ring, one button, one relay).
 This document was ported from the original `plug_s_gen3/README.md`; the protection, staggered restart, status logic and
 add-ons are shared with the **Shelly Plug M Gen3**. Differences to the Plug M: the Plug M has a single RGB LED instead of the
@@ -21,18 +23,23 @@ off in Home Assistant.
 - Failsafe when Home Assistant is unreachable
 - Diagnostics (last fault, fault counter, relay cycles)
 
-> **Status:** `python scripts/check.py --esphome` passes and the full Plug S (all add-ons) and the full Plug M **compile** with
-> ESPHome 2026.9.1. Nothing has been run on a device yet - check the gestures, the staggered restart (power loss and OTA)
+> [!NOTE]
+> `python scripts/check.py --esphome` passes and the full Plug S (all add-ons) and the full Plug M **compile** with
+> ESPHome 2026.9.1. Nothing has been run on a device yet. Check the gestures, the staggered restart (power loss and OTA)
 > and the trip behaviour with a harmless load before relying on it.
 
----
+## Before you start
+
+- [ ] this repository is cloned into your ESPHome folder as `esphome-configs/` (see the [README](../README.md#use-it-from-your-own-esphome-folder)), or the plug is adopted from `projects/plug-s/rev3.yaml`
+- [ ] `secrets.yaml` has `wifi_ssid` and `wifi_password`
+- [ ] the load is harmless for the first tests (no freezer, no server)
 
 ## Files
 
 | File | Purpose |
-|---|---|
-| `projects/plug-s/v3.yaml` | Adoptable device: ties everything below together |
-| `hardware/plugs/plug-s/v3.yaml` | Hardware: board, relay, child-lock switch, LED ring, pins |
+| --- | --- |
+| `projects/plug-s/rev3.yaml` | Adoptable device: ties everything below together |
+| `hardware/plugs/plug-s/rev3.yaml` | Hardware: board, relay, child-lock switch, LED ring, pins |
 | `hardware/plugs/plug-s/button.yaml` | Button gestures |
 | `hardware/plugs/plug-s/led-status.yaml` | LED effects and status signals |
 | `hardware/plugs/common/relay-protection.yaml` | Protection, watchdog, staggered restart, Fault Lock |
@@ -48,7 +55,7 @@ The add-ons only use ids defined in the core. Leave any of them out and the core
 
 ## Quick start
 
-Device config in your ESPHome folder (repository cloned to `esphome-configs/`, or use `github://` references):
+Device config in your ESPHome folder, with this repository cloned to `esphome-configs/`:
 
 ```yaml
 substitutions:
@@ -61,7 +68,7 @@ substitutions:
   plug_device_name: Freezer plug
 
 packages:
-  plug: !include esphome-configs/projects/plug-s/v3.yaml
+  plug: !include esphome-configs/projects/plug-s/rev3.yaml
   failsafe: !include esphome-configs/hardware/plugs/addons/failsafe.yaml   # optional, not part of the project
 ```
 
@@ -72,7 +79,7 @@ The project already includes the night, auto-off and diagnostics add-ons (inert 
 
 ### Device specific
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `plug_device_name` | Used in Home Assistant notifications |
 | `plug_relay_restore_mode` | Relay state after a power loss (`RESTORE_DEFAULT_ON`, `RESTORE_DEFAULT_OFF`, `ALWAYS_ON`, `ALWAYS_OFF`, `RESTORE_INVERTED_DEFAULT_ON`, `RESTORE_INVERTED_DEFAULT_OFF`) |
 | `plug_led_restore_mode` | Restore mode of the LED light |
@@ -89,7 +96,7 @@ measured values in your own device config.
 ### Optional (defaults live in the package files)
 
 | Name | Default | File | Meaning |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `plug_warn_ratio` | `0.8` | core | Pre-warning starts at this fraction of `plug_max_temp` / `plug_max_current` / `plug_max_power` |
 | `plug_trip_delay` | `500` | core | ms a current/power limit must stay exceeded before tripping |
 | `plug_trip_delay_temp` | `3000` | core | ms the temperature limit must stay exceeded before tripping |
@@ -108,26 +115,26 @@ measured values in your own device config.
 ## Button gestures
 
 | Gesture | Action |
-|---|---|
+| --- | --- |
 | 1× click | Toggle relay (delayed by ~0.35 s, the plug waits for a possible second click) |
-| 2× click | Next LED effect: Current → Power → Temperature |
+| 2× click | Next LED effect: Current, then Power, then Temperature |
 | 3× click | Child lock **on** |
 | 3× click, hold the last press 1.5 s | Child lock **off** |
 | Hold 2.5 s | Acknowledge a fault; without a fault: LEDs on/off |
 
-While the **child lock** is on, every press except the unlock gesture only flashes the LEDs orange. That includes acknowledging a fault by button – use the *Fault Lock* switch in Home Assistant then. Home Assistant control is not affected by the child lock. The lock survives power loss.
+While the **child lock** is on, every press except the unlock gesture only flashes the LEDs orange. That includes acknowledging a fault by button; use the *Fault Lock* switch in Home Assistant then. Home Assistant control is not affected by the child lock. The lock survives power loss.
 
 ## LED signals
 
 Highest priority first.
 
 | Signal | Meaning |
-|---|---|
+| --- | --- |
 | Orange blink (1.2 s) | Button pressed while the child lock is on |
 | Fast red blink (3 s) | Button pressed while a fault is latched, or acknowledge refused because it is still too hot |
 | Orange fill / green empty | Child lock engaged / released |
 | Red breathing, all LEDs | Fault latched, relay is off |
-| Magenta slow blink | Temperature sensor fault – the over-temperature protection is blind |
+| Magenta slow blink | Temperature sensor fault: the over-temperature protection is blind |
 | Amber blink | Pre-warning: a value is at or above `plug_warn_ratio` of its limit |
 | Red pulse on LED 0 | No Wi-Fi |
 | Amber pulse, all LEDs | No API client (Home Assistant) connected |
@@ -140,10 +147,10 @@ Night mode dims only the normal display (effect, Wi-Fi/API/OTA states). Faults, 
 ### Effects
 
 | Effect | Display |
-|---|---|
-| **Live Current** | Bar over the 4 LEDs, `0 … plug_max_current` (linear), green → red |
-| **Live Power** | Bar, `plug_power_bar_min … plug_max_power` on a **logarithmic** scale, so standby (a few W) and full load (kW) are both readable |
-| **Live Temperature** | Whole strip one colour: 25 °C blue → green → `plug_max_temp` red |
+| --- | --- |
+| **Live Current** | Bar over the 4 LEDs, `0` to `plug_max_current` (linear), green to red |
+| **Live Power** | Bar, `plug_power_bar_min` to `plug_max_power` on a **logarithmic** scale, so standby (a few W) and full load (kW) are both readable |
+| **Live Temperature** | Whole strip one colour: 25 °C blue, then green, then red at `plug_max_temp` |
 
 With the relay on and (almost) no load, LED 0 glows faintly in the bar effects.
 
@@ -157,7 +164,7 @@ With the relay on and (almost) no load, LED 0 glows faintly in the bar effects.
 
 ### Temperature sensor watchdog
 
-If the temperature stays implausible (NaN, below −30 °C or above 130 °C, or no new value) for `plug_ntc_fail_delay` ms – an open, shorted or stalled NTC – the over-temperature protection cannot work. There is a 30 s grace period after boot. The plug then:
+If the temperature stays implausible (NaN, below −30 °C or above 130 °C, or no new value) for `plug_ntc_fail_delay` ms (an open, shorted or stalled NTC), the over-temperature protection cannot work. There is a 30 s grace period after boot. The plug then:
 
 - blinks the LEDs magenta,
 - turns on the *Temperature Sensor Fault* binary sensor in Home Assistant,
@@ -178,7 +185,7 @@ After a power loss the relay comes back after a random delay between `plug_start
 **Core**
 
 | Entity | Type | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Relay | switch | |
 | Button Lock | switch | Child lock, persistent |
 | Fault Lock | switch (diagnostic) | On = fault latched; turn off to acknowledge |
@@ -194,53 +201,54 @@ After a power loss the relay comes back after a random delay between `plug_start
 
 ## Add-ons
 
-### Night mode – `hardware/plugs/addons/night.yaml`
+### Night mode: `hardware/plugs/addons/night.yaml`
 
 Dims the LED display to `plug_night_brightness` (default 5 %; `0` turns it off).
 
-- **Night Mode** – manual switch (default off).
-- **Night Mode Auto** – schedule `plug_night_start` … `plug_night_end` (default 22–6; wraps over midnight). Default on. Needs a synchronised clock (`time:`); without one the schedule does nothing.
+- **Night Mode:** manual switch (default off).
+- **Night Mode Auto:** schedule `plug_night_start` to `plug_night_end` (default 22–6; wraps over midnight). Default on. Needs a synchronised clock (`time:`); without one the schedule does nothing.
 
 Night mode is active if the manual switch is on **or** (auto is on and the time is inside the window).
 
-### Auto-off timer and standby killer – `hardware/plugs/addons/autooff.yaml`
+### Auto-off timer and standby killer: `hardware/plugs/addons/autooff.yaml`
 
 Both only ever switch the relay **off**, and both are disabled by default.
 
 - **Auto-Off Timer** (minutes, 0 = off): the relay switches off this long after it was switched on. A restart of the plug restarts the countdown. Clock schedules such as "off at 22:00" belong in Home Assistant.
 - **Standby Killer** (switch, default off): when on, and the power stays below **Standby Threshold** (W) for **Standby Delay** (minutes), the relay switches off and Home Assistant gets a notification.
 
-> **Do not use the standby killer on compressor loads** (freezer, fridge). Their power is ~0 W while the compressor rests, so the plug would cut them off.
+> [!WARNING]
+> Do not use the standby killer on compressor loads (freezer, fridge). Their power is about 0 W while the compressor rests, so the plug would cut them off.
 
-### Failsafe – `hardware/plugs/addons/failsafe.yaml`
+### Failsafe: `hardware/plugs/addons/failsafe.yaml`
 
 Without this file the relay simply keeps its state when Home Assistant is gone. The ESPHome default reboot timeouts (15 min without API or Wi-Fi) however restart the device, which interrupts the relay for a moment. This file therefore sets `reboot_timeout: 0s` for `api` and `wifi`.
 
 - `plug_failsafe_action: "KEEP"` (default): nothing happens, the relay never changes.
-- `"ON"` / `"OFF"`: after `plug_failsafe_timeout` minutes without an API connection, the relay is switched on/off – **once per outage**, and only after Home Assistant has been back can it act again.
+- `"ON"` / `"OFF"`: after `plug_failsafe_timeout` minutes without an API connection, the relay is switched on/off, **once per outage**, and only after Home Assistant has been back can it act again.
 - A latched fault always wins; the failsafe never overrides the *Fault Lock*.
 
-Typical use: a freezer plug that Home Assistant sometimes switches off – with `ON` it cannot stay off because Home Assistant died.
+Typical use: a freezer plug that Home Assistant sometimes switches off; with `ON` it cannot stay off because Home Assistant died.
 
-### Diagnostics – `hardware/plugs/addons/diagnostics.yaml`
+### Diagnostics: `hardware/plugs/addons/diagnostics.yaml`
 
-- **Last Fault** – cause and time of the last latched fault (survives reboots; "clock unknown" if the clock was not synchronised).
-- **Fault Count** – number of latched faults.
-- **Relay Cycles** – how often the relay was switched on.
+- **Last Fault:** cause and time of the last latched fault (survives reboots; "clock unknown" if the clock was not synchronised).
+- **Fault Count:** number of latched faults.
+- **Relay Cycles:** how often the relay was switched on.
 
-## Checklist for critical loads (freezer, server, …)
+## Checklist for critical loads (freezer, server, ...)
 
 1. `plug_relay_restore_mode: RESTORE_DEFAULT_ON` (or `ALWAYS_ON`).
 2. Consider `plug_startup_delay_min` / `plug_startup_delay_max` of 180 / 300 s for compressors.
 3. Keep `plug_ntc_fault_trips: "false"` (default), so a broken sensor does not cut the load.
 4. Include `hardware/plugs/addons/failsafe.yaml` with `plug_failsafe_action: "ON"`.
 5. Do **not** include `hardware/plugs/addons/autooff.yaml` (or leave the timer at 0 and the standby killer off).
-6. Set `plug_max_current` / `plug_max_power` above the real inrush and load of the device – a trip switches the load off until somebody acknowledges it.
+6. Set `plug_max_current` / `plug_max_power` above the real inrush and load of the device; a trip switches the load off until somebody acknowledges it.
 
 ## Hardware
 
 | Function | Pin |
-|---|---|
+| --- | --- |
 | Relay | GPIO4 |
 | LED ring (4× WS2812) | GPIO5 |
 | Button | GPIO18 |
@@ -251,8 +259,12 @@ ESPHome prints a warning that GPIO18 is used by the USB-Serial-JTAG interface. I
 
 ## Notes and known limitations
 
-- If your ESPHome version rejects `channel_colors` on the LED strip, replace it with `rgb_order: GRB` in `hardware/plugs/plug-s/v3.yaml` (the combination with `channel_colors: GRB` compiled with ESPHome 2026.9.1).
+- If your ESPHome version rejects `channel_colors` on the LED strip, replace it with `rgb_order: GRB` in `hardware/plugs/plug-s/rev3.yaml` (the combination with `channel_colors: GRB` compiled with ESPHome 2026.9.1).
 - The effect names are English (`Live Current`, `Live Power`, `Live Temperature`). Automations using older German names need updating.
 - The 1× click reacts ~0.35 s late because of the multi-click detection.
 - `total_daily_energy` and the schedules need a `time:` component (the projects include `core/time-homeassistant.yaml`).
 - Not tested on hardware: gestures, staggered restart (power loss and OTA) and the trip behaviour should be verified with a harmless load.
+
+---
+
+[← README](../README.md) · [Catalog](CATALOG.md) · [Conventions](../CONVENTIONS.md)
