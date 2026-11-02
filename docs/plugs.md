@@ -207,7 +207,7 @@ packages:
 
 ### Notes for this device
 
-- **The readings are uncalibrated.** Add `calibrate_linear` filters per unit with `!extend` if they are off.
+- **The readings are uncalibrated.** `!extend` cannot reach the sub-sensors of the CSE7766; add a `platform: copy` sensor with `source_id: bcurrent` (or `bvoltage`, `bpower`) and `calibrate_linear` filters if they are off.
 - **Overload cutoff:** same as for the Gosund SP1 (`cutoff_max_current`, `cutoff_max_power`).
 - **Pins are substitutions** (`meross_relay_pin`, `meross_button_pin`, `meross_led_red_pin`, `meross_led_green_pin`).
 

@@ -1,5 +1,5 @@
 # Two fans on one ESP32: the module is included once per fan with vars (each fan becomes its own sub-device).
-# Local includes are used here so that the example also works before the repository is tagged.
+# Relative includes make the example work from a clone.
 esphome:
   name: example-two-fans
 

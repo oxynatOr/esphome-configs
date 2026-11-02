@@ -40,6 +40,7 @@ New entries go under `## [Unreleased]`; `scripts/release.py` moves them under th
 - `check.py` rejects `github://` references to this repository and include targets that do not exist; its ESPHome validation no longer needs to rewrite references.
 
 ### Fixed
+- `hardware/power-monitoring/cse7766.yaml` and `docs/plugs.md`: the calibration hint named `!extend`, which cannot reach the sub-sensors of the CSE7766; it names a `platform: copy` sensor with `calibrate_linear` now (tried with `esphome config`).
 - `hardware/plugs/plug-m/ota-stock-layout.yaml`: together with the project it failed with "ID ota_esphome redefined" (a second `platform: esphome` entry does not merge
   with the one of `core/ota.yaml`). It extends that entry now (`- id: !extend ota_esphome`) and only adds `allow_partition_access: true`, as the stock layouts of the
   Power Strip and the bulbs do.

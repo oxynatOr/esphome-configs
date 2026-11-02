@@ -1,5 +1,4 @@
-# Two BME680 on separate I2C buses; each becomes its own sub-device. Local includes keep the example runnable
-# before the repository is tagged.
+# Two BME680 on separate I2C buses; each becomes its own sub-device. Relative includes make the example work from a clone.
 esphome:
   name: example-bme680
 

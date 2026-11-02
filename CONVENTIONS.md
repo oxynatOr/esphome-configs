@@ -1,5 +1,7 @@
 # Conventions
 
+[← README](README.md) · [Catalog](docs/CATALOG.md) · [Changelog](CHANGELOG.md)
+
 Single source of truth for this repository. `scripts/check.py` enforces everything that can be checked
 mechanically; whatever it cannot catch is checked in review.
 
@@ -146,3 +148,7 @@ of every project, the tag in every `package_import_url` and the newest `CHANGELO
   (`vX.Y.Z`) or full commit hash, never by branch. The pinned tag is named in the module header and in the changelog.
 - **Words:** *release* = this repository's `X.Y.Z`; *revision* = hardware generation (`rev3`); *tested with* = `.esphome-version`;
   *component tag* = a pinned tag of another repository.
+
+---
+
+[← README](README.md) · [Catalog](docs/CATALOG.md) · [Changelog](CHANGELOG.md)
