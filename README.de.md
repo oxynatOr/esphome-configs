@@ -121,6 +121,7 @@ Kleine Geräte teilen sich eine Seite pro Klasse (`docs/plugs.md`); ein Gerät m
 | Energiezähler und die Kalibrierung des BL0942 zur Laufzeit | [docs/power-monitoring.md](docs/power-monitoring.md) |
 | PID-Regler für Lüfter und Heizung, Autotune | [docs/controllers.md](docs/controllers.md) |
 | Pytes-E-Box-Batterien | [docs/batteries.md](docs/batteries.md) |
+| BME280, BMP280, BME680, BSEC2, DS18B20, NTC | [docs/sensors.md](docs/sensors.md) |
 
 ESPHome auf ein Shelly zu bringen, das noch die Original-Firmware nutzt, erledigt [free-shelly-ota](https://github.com/oxynatOr/free-shelly-ota);
 die Geräteseiten dort enthalten Befehle und Logzeilen. Die Geräteseiten hier sagen nur, was in die ESPHome-Config gehört.

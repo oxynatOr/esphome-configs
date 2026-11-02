@@ -92,7 +92,7 @@ Same style as the neighbouring project free-shelly-ota. `scripts/check.py` enfor
 - Lists start with `-`, a fact with a lead-in: `- **Wipes settings.** Rest of the sentence.` Checks are task lists (`- [ ] ...`).
   Tables use `| --- |` and short cells. Numbered steps start with a bold verb, a code block under a step is indented by 3 spaces.
 - One page per class, not per device: the class is the function folder under `hardware/` (`docs/plugs.md`, `power-monitoring.md`, `controllers.md`,
-  `batteries.md`, later `sensors.md`). A small device is a `##` section of it with the same headings as a device page, one level deeper. A device that needs
+  `batteries.md`, `sensors.md`). A small device is a `##` section of it with the same headings as a device page, one level deeper. A device that needs
   about 100 lines or more (own add-ons, own OTA route) gets its own page `docs/<name>-rev<N>.md`. Start from `templates/device-page.md`.
 - Every project in `projects/` is named (by its path) in a page of `docs/`; `check.py` fails otherwise.
 - Notes are GitHub alerts, one idea each: `> [!NOTE]` for the test status of a device, `> [!IMPORTANT]`, `> [!TIP]`, `> [!WARNING]`.
