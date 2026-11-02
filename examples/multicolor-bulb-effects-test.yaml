@@ -1,0 +1,46 @@
+# Multicolor Bulb with every effect, tuned so that each one can be seen within minutes. For testing only, not for daily use.
+# Relative includes make the example work from a clone. Copy this file to your ESPHome folder (and fix the include paths) to install it.
+#
+# How to test (choose the effect on the light in Home Assistant, or press the buttons):
+#   Scenes:             Relax, Reading, Focus, Energize, Sunset, Night light, Candle - each applies at once.
+#   Daylight (time):    window 00:00-23:59, so it is active all day; the colour and brightness follow the sine curve for the CURRENT time of day
+#                       (warm and dim near midnight, cool and bright around noon). Step 10 s, fade 2 s: watch the log for the values it sets.
+#   Daylight (sun):     start elevation -90, peak 90 degrees: active all day, colour follows the real sun height at your coordinates.
+#   Night (time):       window 00:00-23:59: dim warm light at once (5 %, 2700 K). With gamma 1.0 (default) it is visible.
+#   Night (sun):        active while the sun is below 90 degrees, so always: the same dim warm light.
+#   Sunrise alarm:      press "Sunrise start": 2 minutes instead of 30, a step every 2 s. "Sunrise stop" ends it. The switch "Wake alarm" arms the
+#                       cron time, which is set to 03:00 here so it does not fire by accident.
+#   Dim range, over-temperature: part of the bulb setup, nothing to press. Check the log for "overtemp" lines while the lamp runs at 100 % for a while.
+# Choosing a colour or brightness by hand ends a running effect. Everything is UNTESTED on the real bulb: write down what you see in docs/multicolor-bulb-rev3.md.
+substitutions:
+  # your coordinates for the sun based effects (the defaults are roughly the middle of Germany)
+  daylight_lat: "51.0"
+  daylight_lon: "9.0"
+  # Daylight (time): active all day, quick updates
+  daylight_start: "00:00"
+  daylight_end: "23:59"
+  daylight_step: "10s"
+  daylight_fade: "2000"
+  # Daylight (sun): active whenever the sun is above -90 degrees, i.e. always
+  daylight_start_elev: "-90"
+  daylight_peak_elev: "90"
+  # Night (time) and Night (sun): always active
+  night_start: "00:00"
+  night_end: "23:59"
+  night_sun_elev: "90"
+  night_step: "10s"
+  # Sunrise alarm: 2 minutes, a step every 2 s, cron far from now
+  wake_minutes: "2"
+  wake_step_s: "2"
+  wake_cron: "0 0 3 * * *"
+
+packages:
+  base: !include ../projects/multicolor-bulb/rev3.yaml
+  daylight: !include ../hardware/lights/effects/daylight.yaml
+  daylight_sun: !include ../hardware/lights/effects/daylight-sun.yaml
+  night: !include ../hardware/lights/effects/night.yaml
+  night_sun: !include ../hardware/lights/effects/night-sun.yaml
+  scenes: !include ../hardware/lights/effects/scenes.yaml
+  wakeup: !include ../hardware/lights/effects/wakeup.yaml
+  overtemp: !include ../hardware/lights/multicolor-bulb/overtemp.yaml
+  dim_range: !include ../hardware/lights/multicolor-bulb/dim-range.yaml
