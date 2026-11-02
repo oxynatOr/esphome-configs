@@ -102,12 +102,19 @@ Home-Assistant-Entity-IDs entstehen aus dem Namen, ein in anderer Sprache adopti
 [docs/CATALOG.md](docs/CATALOG.md) listet jedes Package mit Zweck, Chip und Voraussetzungen (aus den Datei-Köpfen erzeugt).
 Fertige Geräte liegen in `projects/`, `examples/` zeigt, wie einzelne Bausteine kombiniert werden.
 
-| Gerät | Seite (englisch) |
-| --- | --- |
-| Shelly Plug S Gen3 und Plug M Gen3 | [docs/plug-s-rev3.md](docs/plug-s-rev3.md) |
-| Shelly Power Strip 4 Gen4 | [docs/power-strip-rev4.md](docs/power-strip-rev4.md) |
-| Shelly Multicolor Bulb E27 Gen3 | [docs/multicolor-bulb-rev3.md](docs/multicolor-bulb-rev3.md) |
-| Shelly Duo Bulb E27 Gen3 | [docs/duo-bulb-rev3.md](docs/duo-bulb-rev3.md) |
+| Gerät | Chip | Seite (englisch) |
+| --- | --- | --- |
+| Shelly Plug S Gen3 | ESP32-C3 | [docs/plug-s-rev3.md](docs/plug-s-rev3.md) |
+| Shelly Plug M Gen3 | ESP32-C3 | [docs/plugs.md](docs/plugs.md#shelly-plug-m-gen3) |
+| Shelly Power Strip 4 Gen4 | ESP32-C6 | [docs/power-strip-rev4.md](docs/power-strip-rev4.md) |
+| Shelly PM Mini Gen3 | ESP32-C3 | [docs/plugs.md](docs/plugs.md#shelly-pm-mini-gen3) |
+| Shelly Multicolor Bulb E27 Gen3 | ESP32-C3 | [docs/multicolor-bulb-rev3.md](docs/multicolor-bulb-rev3.md) |
+| Shelly Duo Bulb E27 Gen3 | ESP32-C3 | [docs/duo-bulb-rev3.md](docs/duo-bulb-rev3.md) |
+| NOUS A1T | ESP8266 | [docs/plugs.md](docs/plugs.md#nous-a1t) |
+| Gosund SP1 | ESP8285 | [docs/plugs.md](docs/plugs.md#gosund-sp1) |
+| Meross-artiger Stecker (CSE7766) | ESP8266 | [docs/plugs.md](docs/plugs.md#meross-style-plug-cse7766) |
+
+Kleine Geräte teilen sich eine Seite pro Klasse (`docs/plugs.md`); ein Gerät mit Add-ons oder eigenem Installationsweg hat eine eigene Seite.
 
 ESPHome auf ein Shelly zu bringen, das noch die Original-Firmware nutzt, erledigt [free-shelly-ota](https://github.com/oxynatOr/free-shelly-ota);
 die Geräteseiten dort enthalten Befehle und Logzeilen. Die Geräteseiten hier sagen nur, was in die ESPHome-Config gehört.

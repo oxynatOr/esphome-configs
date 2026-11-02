@@ -91,6 +91,10 @@ Same style as the neighbouring project free-shelly-ota. `scripts/check.py` enfor
   Device pages use, where they apply: Before you start, Files, ESPHome config, Pins, Flash it, Notes for this device. Extra sections follow.
 - Lists start with `-`, a fact with a lead-in: `- **Wipes settings.** Rest of the sentence.` Checks are task lists (`- [ ] ...`).
   Tables use `| --- |` and short cells. Numbered steps start with a bold verb, a code block under a step is indented by 3 spaces.
+- One page per class, not per device: the class is the function folder under `hardware/` (`docs/plugs.md`, later `power-monitoring.md`, `controllers.md`,
+  `batteries.md`, `sensors.md`). A small device is a `##` section of it with the same headings as a device page, one level deeper. A device that needs
+  about 100 lines or more (own add-ons, own OTA route) gets its own page `docs/<name>-rev<N>.md`. Start from `templates/device-page.md`.
+- Every project in `projects/` is named (by its path) in a page of `docs/`; `check.py` fails otherwise.
 - Notes are GitHub alerts, one idea each: `> [!NOTE]` for the test status of a device, `> [!IMPORTANT]`, `> [!TIP]`, `> [!WARNING]`.
 - Say how you know it. What was read from firmware and not measured is "not confirmed"; say what was not checked.
 - Commands of other projects (for example `ota.py` of free-shelly-ota) are not copied here; link to their device page instead.

@@ -340,6 +340,10 @@ def check_catalog():
     spec = importlib.util.spec_from_file_location("gen_catalog", ROOT / "scripts" / "gen-catalog.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    for path in sorted((ROOT / "projects").rglob("*.yaml")):
+        rel = path.relative_to(ROOT).as_posix()
+        if not module.doc_page(rel):
+            errors.append(f"{rel}: no documentation page or section (add a row '| `{rel}` | ... |' to the Files table of a page in docs/)")
     target = ROOT / "docs" / "CATALOG.md"
     if not target.exists() or target.read_text(encoding="utf-8") != module.build():
         errors.append("docs/CATALOG.md: stale - run python scripts/gen-catalog.py")

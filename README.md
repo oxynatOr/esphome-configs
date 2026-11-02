@@ -102,12 +102,19 @@ Entity ids in Home Assistant are derived from the name, so a device adopted in a
 [docs/CATALOG.md](docs/CATALOG.md) lists every package with its purpose, chip and requirements (generated from the file headers).
 Ready-made devices are in `projects/`; `examples/` shows how single blocks are combined.
 
-| Device | Page |
-| --- | --- |
-| Shelly Plug S Gen3 and Plug M Gen3 | [docs/plug-s-rev3.md](docs/plug-s-rev3.md) |
-| Shelly Power Strip 4 Gen4 | [docs/power-strip-rev4.md](docs/power-strip-rev4.md) |
-| Shelly Multicolor Bulb E27 Gen3 | [docs/multicolor-bulb-rev3.md](docs/multicolor-bulb-rev3.md) |
-| Shelly Duo Bulb E27 Gen3 | [docs/duo-bulb-rev3.md](docs/duo-bulb-rev3.md) |
+| Device | Chip | Page |
+| --- | --- | --- |
+| Shelly Plug S Gen3 | ESP32-C3 | [docs/plug-s-rev3.md](docs/plug-s-rev3.md) |
+| Shelly Plug M Gen3 | ESP32-C3 | [docs/plugs.md](docs/plugs.md#shelly-plug-m-gen3) |
+| Shelly Power Strip 4 Gen4 | ESP32-C6 | [docs/power-strip-rev4.md](docs/power-strip-rev4.md) |
+| Shelly PM Mini Gen3 | ESP32-C3 | [docs/plugs.md](docs/plugs.md#shelly-pm-mini-gen3) |
+| Shelly Multicolor Bulb E27 Gen3 | ESP32-C3 | [docs/multicolor-bulb-rev3.md](docs/multicolor-bulb-rev3.md) |
+| Shelly Duo Bulb E27 Gen3 | ESP32-C3 | [docs/duo-bulb-rev3.md](docs/duo-bulb-rev3.md) |
+| NOUS A1T | ESP8266 | [docs/plugs.md](docs/plugs.md#nous-a1t) |
+| Gosund SP1 | ESP8285 | [docs/plugs.md](docs/plugs.md#gosund-sp1) |
+| Meross-style plug (CSE7766) | ESP8266 | [docs/plugs.md](docs/plugs.md#meross-style-plug-cse7766) |
+
+Small devices share a page per class (`docs/plugs.md`); a device with add-ons or its own install route has its own page.
 
 Installing ESPHome on a Shelly that still runs the stock firmware is done with [free-shelly-ota](https://github.com/oxynatOr/free-shelly-ota);
 its device pages hold the commands and log lines. The device pages here only say what to add to the ESPHome config.

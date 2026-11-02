@@ -27,6 +27,40 @@ def cell(text):
     return text.replace("|", "\\|") if text else ""
 
 
+def slug(heading):
+    """GitHub anchor of a heading"""
+    return re.sub(r"[^\w\- ]", "", heading.replace("`", "").strip().lower()).replace(" ", "-")
+
+
+def doc_page(rel):
+    """(page, anchor) of the page in docs/ that describes a project: the row '| `projects/...` |' of a Files table.
+    On a class page (the row sits under '### Files') the anchor is the '##' section of the device."""
+    for page in sorted((ROOT / "docs").glob("*.md")):
+        if page == OUT:
+            continue
+        section, deeper, fenced = "", False, False
+        for line in page.read_text(encoding="utf-8").splitlines():
+            if line.startswith("```"):
+                fenced = not fenced
+            elif fenced:
+                continue
+            elif line.startswith("## "):
+                section, deeper = line[3:], False
+            elif line.startswith("### "):
+                deeper = True
+            elif line.startswith(f"| `{rel}` |"):
+                return page.name, slug(section) if deeper else ""
+    return None
+
+
+def page_cell(rel):
+    found = doc_page(rel)
+    if not found:
+        return ""
+    page, anchor = found
+    return f"[{page}]({page}#{anchor})" if anchor else f"[{page}]({page})"
+
+
 CHIP_RE = re.compile(r"\b(esp32-c\d|esp32|esp8266|esp8285|rp2040|any)\b")
 
 
@@ -50,11 +84,14 @@ def build():
         base = ROOT / d
         if not base.is_dir():
             continue
-        out += [f"## {d}/", "", "| File | Purpose | Chip | Requires |", "| --- | --- | --- | --- |"]
+        pages = d == "projects"  # projects also link to their documentation
+        out += [f"## {d}/", "", "| File | Purpose | Chip | " + ("Page | " if pages else "") + "Requires |",
+                "| --- | --- | --- | " + ("--- | " if pages else "") + "--- |"]
         for path in sorted(base.rglob("*.yaml")):
             info = header(path)
             rel = path.relative_to(ROOT).as_posix()
-            out.append(f"| `{rel}` | {cell(info.get('Purpose'))} | {chip_cell(info.get('Chip'))} | {cell(info.get('Requires'))} |")
+            page = f" {page_cell(rel)} |" if pages else ""
+            out.append(f"| `{rel}` | {cell(info.get('Purpose'))} | {chip_cell(info.get('Chip'))} |{page} {cell(info.get('Requires'))} |")
         out.append("")
     out += ["---", "", "[← README](../README.md) · [Conventions](../CONVENTIONS.md)"]
     return "\n".join(out).rstrip("\n") + "\n"

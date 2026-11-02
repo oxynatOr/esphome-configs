@@ -18,6 +18,9 @@ New entries go under `## [Unreleased]`; `scripts/release.py` moves them under th
 - `docs/plug-s-rev3.md` (ported Plug S documentation), `hardware/sensors/bmp280.yaml`, IIR filter and oversampling options for the BME280.
 
 ### Changed
+- Documentation: `docs/plugs.md` describes the Plug M, PM Mini, NOUS A1T, Gosund SP1 and the Meross-style plug (one page per device class, own pages only for large devices),
+  `templates/device-page.md` is the starting point for a page, the README lists all nine projects, and `scripts/check.py` fails when a project is named in no page of `docs/`.
+  The catalog shows the page of every project. Not breaking: text and checks only.
 - Documentation: the README (English and German) shows the adoption stub with its release tag, the clone form, the long remote form with `vars:` and the language
   packages with relative includes. The device pages of the Power Strip, Multicolor Bulb and Duo Bulb have an `ESPHome config` block and link to the free-shelly-ota device
   pages for the OTA commands instead of copying them. All pages follow one Markdown style (CONVENTIONS.md, Documents), checked by `scripts/check.py`. Not breaking: text only.
