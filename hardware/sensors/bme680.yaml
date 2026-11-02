@@ -129,7 +129,7 @@ sensor:
       if (isnan(gas) || isnan(rh) || gas <= 0.0f) return NAN;
 
       // Baseline: rises fast, falls very slowly.
-      // clean Luft liefert den hoechsten Widerstand, den merken wir uns.
+      // Clean air gives the highest resistance, so we remember it.
       float bl = id(bme680_${bme680_id}_gas_baseline);
       if (bl <= 0.0f) bl = gas;
       bl += (gas > bl) ? (gas - bl) * 0.05f : (gas - bl) * 0.0005f;
