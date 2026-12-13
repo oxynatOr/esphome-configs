@@ -42,6 +42,7 @@ esphome:
   devices:
     - id: pid_fan_${pid_fan_id}
       name: "${pid_fan_name} ${pid_fan_id}"
+      relation: via
 
 climate:
   - platform: pid

@@ -28,6 +28,7 @@ esphome:
   devices:
     - id: bme680_${bme680_id}
       name: "${bme680_name} ${bme680_id}"
+      relation: via
 
 globals:
   - id: bme680_${bme680_id}_gas_baseline

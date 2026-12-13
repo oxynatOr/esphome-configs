@@ -20,6 +20,11 @@ All notable changes are listed here. Versions follow SemVer, tags look like `v1.
   with the one of `core/ota.yaml`). It extends that entry now (`- id: !extend ota_esphome`) and only adds `allow_partition_access: true`, as the stock layouts of the
   Power Strip and the bulbs do.
 
+### Changed
+- **Breaking: the packages with sub-devices need ESPHome 2026.11.0 or newer** (`hardware/controllers/pid-fan.yaml`, `pid-autotune.yaml`, `hardware/sensors/bme680.yaml`,
+  `hardware/batteries/pytes-e-box.yaml`). ESPHome 2026.11 requires `relation:` under `esphome: devices:`; they now set `relation: via`, the previous behaviour. An older ESPHome rejects the key.
+- CI installs a pinned ESPHome, 2026.11.3, instead of the newest release. A newer ESPHome now needs a change of the pin. The YAML files and packages are unchanged, so nothing breaks for users.
+
 ## [0.1.0] - 2026-10-12
 
 ### Added
