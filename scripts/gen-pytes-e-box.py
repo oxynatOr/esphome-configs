@@ -54,6 +54,7 @@ esphome:
   devices:
     - id: battery_${pytes_battery_num}
       name: "${pytes_battery_prefix} ${pytes_battery_num}"
+      relation: via
 
 """
 
