@@ -244,3 +244,11 @@ substitutions:
   txt_light_wake_alarm: Wake alarm
   txt_light_wake_start: Sunrise start
   txt_light_wake_stop: Sunrise stop
+  txt_pytes_balance_temperature_state: Balance Temperature State
+  txt_pytes_balance_voltage_state: Balance Voltage State
+  txt_pytes_cell_voltage_delta: Cell Voltage Delta
+  txt_pytes_cell_voltage_max: Cell Voltage Max
+  txt_pytes_cell_voltage_min: Cell Voltage Min
+  txt_pytes_device_time: Device Time
+  txt_pytes_mos_temperature: MOS Temperature
+  txt_pytes_power: Power

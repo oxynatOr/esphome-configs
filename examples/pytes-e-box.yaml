@@ -1,0 +1,41 @@
+# Two Pytes E-Box batteries on one hub (ESP32-C3, RS232 transceiver on GPIO5/GPIO6), see docs/batteries.md
+substitutions:
+  esp32_board: esp32-c3-devkitm-1
+
+esphome:
+  name: example-pytes-e-box
+
+wifi:
+  ap:
+
+logger:
+
+external_components:
+  - source: github://oxynatOr/esphome-pytes_e_box@61136c556cac6b1ba48553fff0a0a64d0ad31994
+    components: [ pytes_e_box ]
+
+uart:
+  id: uart01
+  tx_pin: GPIO5
+  rx_pin: GPIO6
+  baud_rate: 115200
+  rx_buffer_size: 1024
+
+pytes_e_box:
+  - id: pytes_e_box_hub
+    uart_id: uart01
+    batteries: 2
+    update_interval: 30s
+    poll_timeout: 4s
+
+packages:
+  board: !include ../hardware/boards/esp32.yaml
+  i18n: !include ../i18n/en.yaml
+  battery_1: !include
+    file: ../hardware/batteries/pytes-e-box.yaml
+    vars:
+      pytes_battery_num: "1"
+  battery_2: !include
+    file: ../hardware/batteries/pytes-e-box.yaml
+    vars:
+      pytes_battery_num: "2"

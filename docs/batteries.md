@@ -2,8 +2,8 @@
 
 [← README](../README.md) · [Catalog](CATALOG.md) · [Conventions](../CONVENTIONS.md)
 
-The Pytes E-Box battery from `hardware/batteries/`. Every battery is its own sub-device in Home Assistant (*Battery 1*, *Battery 2*, ...) with 159 entities:
-16 cells with 8 entities each, and 31 values and status texts for the battery itself. Entity names inside a sub-device are short (*Voltage*, *Cell 3 Voltage*).
+The Pytes E-Box battery from `hardware/batteries/`. Every battery is its own sub-device in Home Assistant (*Battery 1*, *Battery 2*, ...) with 167 entities:
+16 cells with 8 entities each, and 39 values and status texts for the battery itself. Entity names inside a sub-device are short (*Voltage*, *Cell 3 Voltage*).
 
 > [!NOTE]
 > Not confirmed with the files of this repository yet. The module is generated from the component's entity list and is being tested again.
@@ -28,7 +28,7 @@ This repository only adds the entities. The component has no release tags yet, s
 
 ## ESPHome config
 
-Two batteries on one hub. The console port is RS232 at 115200 baud, 8N1, and the component rejects other settings:
+Two batteries on one hub (the same config as a ready file: `examples/pytes-e-box.yaml`, checked by `check.py --esphome`). The console port is RS232 at 115200 baud, 8N1, and the component rejects other settings:
 
 ```yaml
 external_components:

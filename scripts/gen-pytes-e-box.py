@@ -17,7 +17,9 @@ BATTERY_TEXT = CELL_TEXT + [
     ("coulomb_status", "Coulomb State"), ("bat_status", "Battery State"), ("cmos_status", "CMOS Status"),
     ("dmos_status", "DMOS Status"), ("bat_protect_ena", "BAT Protect ENA"),
     ("pwr_protect_ena", "PWR Protect ENA"), ("bat_events", "Battery Events"),
-    ("power_events", "Power Events"), ("system_fault", "System Fault")]
+    ("power_events", "Power Events"), ("system_fault", "System Fault"),
+    ("device_time", "Device Time"), ("balance_voltage_state", "Balance Voltage State"),
+    ("balance_temperature_state", "Balance Temperature State")]
 CELL_NUM = [("voltage", "Voltage"), ("temperature", "Temperature"), ("coulomb", "Coulomb"), ("current", "Current")]
 BATTERY_NUM = [
     ("voltage", "Voltage"), ("current", "Current"), ("coulomb", "State of Charge"),
@@ -25,7 +27,10 @@ BATTERY_NUM = [
     ("temperature_high", "Temperature High"), ("voltage_low", "Voltage Low"),
     ("voltage_high", "Voltage High"), ("work_status", "Work Status"), ("soc_voltage", "SOC Voltage"),
     ("total_coulomb", "Total Coulomb"), ("real_coulomb", "Real Coulomb"),
-    ("total_power_in", "Total Power In"), ("total_power_out", "Total Power Out"), ("cell_count", "Cells")]
+    ("total_power_in", "Total Power In"), ("total_power_out", "Total Power Out"), ("cell_count", "Cells"),
+    ("mos_temperature", "MOS Temperature"), ("power", "Power"),
+    ("cell_voltage_min", "Cell Voltage Min"), ("cell_voltage_max", "Cell Voltage Max"),
+    ("cell_voltage_delta", "Cell Voltage Delta")]
 
 # value maps applied to text sensors (battery level)
 MAPS = {
@@ -55,6 +60,7 @@ esphome:
   devices:
     - id: battery_${pytes_battery_num}
       name: "${pytes_battery_prefix} ${pytes_battery_num}"
+      relation: via
 
 """
 

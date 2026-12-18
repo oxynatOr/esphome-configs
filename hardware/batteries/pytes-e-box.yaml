@@ -18,6 +18,7 @@ esphome:
   devices:
     - id: battery_${pytes_battery_num}
       name: "${pytes_battery_prefix} ${pytes_battery_num}"
+      relation: via
 
 text_sensor:
   - platform: pytes_e_box
@@ -337,6 +338,15 @@ text_sensor:
     system_fault:
       name: ${txt_pytes_system_fault}
       device_id: battery_${pytes_battery_num}
+    device_time:
+      name: ${txt_pytes_device_time}
+      device_id: battery_${pytes_battery_num}
+    balance_voltage_state:
+      name: ${txt_pytes_balance_voltage_state}
+      device_id: battery_${pytes_battery_num}
+    balance_temperature_state:
+      name: ${txt_pytes_balance_temperature_state}
+      device_id: battery_${pytes_battery_num}
 
 sensor:
   - platform: pytes_e_box
@@ -595,4 +605,19 @@ sensor:
       device_id: battery_${pytes_battery_num}
     cell_count:
       name: ${txt_pytes_cells}
+      device_id: battery_${pytes_battery_num}
+    mos_temperature:
+      name: ${txt_pytes_mos_temperature}
+      device_id: battery_${pytes_battery_num}
+    power:
+      name: ${txt_pytes_power}
+      device_id: battery_${pytes_battery_num}
+    cell_voltage_min:
+      name: ${txt_pytes_cell_voltage_min}
+      device_id: battery_${pytes_battery_num}
+    cell_voltage_max:
+      name: ${txt_pytes_cell_voltage_max}
+      device_id: battery_${pytes_battery_num}
+    cell_voltage_delta:
+      name: ${txt_pytes_cell_voltage_delta}
       device_id: battery_${pytes_battery_num}

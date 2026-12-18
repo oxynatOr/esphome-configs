@@ -6,6 +6,7 @@ New entries go under `## [Unreleased]`; `scripts/release.py` moves them under th
 ## [Unreleased]
 
 ### Added
+- Pytes E-Box: 8 more entities per battery that the component offers (MOS temperature, power, min/max/delta cell voltage, device time, balance voltage and temperature state). The module has 167 entities per battery now. New `examples/pytes-e-box.yaml` (two batteries, ESP32-C3) so `check.py --esphome` validates the module.
 - `scripts/versions.py` lists every version number of the repository and the neighbouring repositories.
 - Devices moved here from the example configs of free-shelly-ota: Shelly Power Strip 4 Gen4 (`projects/power-strip/rev4.yaml`, hardware in `hardware/plugs/power-strip/`),
   Shelly Multicolor Bulb E27 Gen3 (`projects/multicolor-bulb/rev3.yaml`, hardware in `hardware/lights/multicolor-bulb/`, KP18068 driver and `rgbw_ct_table` light from
